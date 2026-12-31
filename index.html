@@ -3,29 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
 <title>轮回乐园 · 文字叙事</title>
 <style>
 :root{
-  --bg:#0a0b0e; --surface:#12141a; --surface2:#1a1d26; --border:#252a36;
-  --text:#e8eaf0; --muted:#8b93a8; --accent:#c23b3b; --accent2:#e8a33d;
-  --safe: env(safe-area-inset-bottom, 0px);
+  --bg:#0a0b0e; --surface:#12141a; --surface2:#1a1d26; --border:#252a36;
+  --text:#e8eaf0; --muted:#8b93a8; --accent:#c23b3b; --accent2:#e8a33d;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65;overscroll-behavior:none}
 button{font-family:inherit;cursor:pointer}
-.app{display:flex;flex-direction:column;height:100dvh;max-width:720px;margin:0 auto;position:relative}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:720px;margin:0 auto;position:relative;padding-top:var(--safe-top)}
 
-/* 顶部 */
 .topbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
-.topbar .title{font-size:13px;font-weight:600;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.topbar .title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .topbar .meta{font-size:10.5px;color:var(--muted);flex-shrink:0;white-space:nowrap}
 .topbar .meta b{color:var(--accent2);font-weight:600}
-.gearBtn{background:none;border:1px solid var(--border);color:var(--muted);width:28px;height:28px;border-radius:7px;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
-.gearBtn:active{background:var(--surface2);color:var(--accent2)}
+.gearBtn{background:none;border:1px solid var(--border);color:var(--muted);width:30px;height:30px;border-radius:8px;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
 
-/* 叙事 */
-#feed{flex:1;overflow-y:auto;padding:16px 14px 8px;scroll-behavior:smooth}
-.msg{margin-bottom:15px;animation:fade .28s ease}
+#feed{flex:1;overflow-y:auto;padding:16px 14px 8px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.msg{margin-bottom:15px;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .msg.narrator{font-size:14.5px;line-height:1.75;color:#d5d9e4}
 .msg.narrator p{margin:0 0 9px}
@@ -36,39 +35,40 @@ button{font-family:inherit;cursor:pointer}
 .cursor-blink{display:inline-block;width:7px;height:15px;background:var(--accent2);vertical-align:text-bottom;animation:blink .8s step-end infinite;margin-left:2px}
 @keyframes blink{50%{opacity:0}}
 
-/* 选项 */
 #choices{display:flex;flex-direction:column;gap:7px;padding:0 14px 9px;flex-shrink:0}
 .choice{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px 13px;border-radius:10px;text-align:left;font-size:13.5px;line-height:1.5}
-.choice:active{background:#222736;border-color:var(--accent)}
 .choice .hint{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 
-/* 输入 */
+/* 迷你音乐条 */
+#miniPlayer{display:none;align-items:center;gap:8px;padding:7px 12px;background:#10131a;border-top:1px solid var(--border);flex-shrink:0}
+#miniPlayer.show{display:flex}
+.mini-info{flex:1;min-width:0;cursor:pointer}
+.mini-title{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-lyric{font-size:10.5px;color:var(--accent2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.mini-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:32px;height:32px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
 #inputBar{display:flex;gap:7px;padding:8px 12px;background:var(--surface);border-top:1px solid var(--border);flex-shrink:0}
 #inputBar textarea{flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 12px;font-size:14px;resize:none;min-height:40px;max-height:100px;outline:none;line-height:1.45}
-#inputBar textarea:focus{border-color:var(--accent)}
 #sendBtn{background:var(--accent);border:none;color:#fff;border-radius:10px;padding:0 15px;font-size:14px;font-weight:600;min-width:58px}
 #sendBtn:disabled{opacity:.35}
 
-/* 标签栏 */
-.tabbar{display:flex;background:var(--surface);border-top:1px solid var(--border);padding-bottom:var(--safe);flex-shrink:0}
+.tabbar{display:flex;background:var(--surface);border-top:1px solid var(--border);padding-bottom:var(--safe-bottom);flex-shrink:0}
 .tab{flex:1;background:none;border:none;color:var(--muted);padding:8px 0 6px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tab .ico{font-size:17px;line-height:1}
 .tab.active{color:var(--accent2)}
 
-/* 抽屉 */
 #drawerMask{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.22s;z-index:40}
 #drawerMask.open{opacity:1;pointer-events:auto}
-#drawer{position:fixed;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--border);transform:translateY(100%);transition:transform .26s cubic-bezier(.22,1,.36,1);z-index:50;display:flex;flex-direction:column;max-height:78dvh;padding-bottom:var(--safe)}
+#drawer{position:fixed;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--border);transform:translateY(100%);transition:transform .26s cubic-bezier(.22,1,.36,1);z-index:50;display:flex;flex-direction:column;max-height:78dvh;padding-bottom:var(--safe-bottom)}
 #drawer.open{transform:translateY(0)}
 .drawer-handle{width:36px;height:4px;background:#3a4050;border-radius:2px;margin:8px auto 5px;flex-shrink:0}
 .drawer-header{display:flex;justify-content:space-between;align-items:center;padding:0 16px 7px;flex-shrink:0}
 .drawer-header h3{margin:0;font-size:15px;font-weight:600}
 .drawer-close{background:none;border:none;color:var(--muted);font-size:22px;padding:4px 8px}
-.drawer-body{overflow-y:auto;padding:0 16px 20px;font-size:13.5px}
+.drawer-body{overflow-y:auto;padding:0 16px 20px;font-size:13.5px;-webkit-overflow-scrolling:touch}
 
-/* 卡片 */
 .card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:9px}
-.card h4{margin:0 0 7px;font-size:12.5px;color:var(--accent2);font-weight:600;letter-spacing:.3px}
+.card h4{margin:0 0 7px;font-size:12.5px;color:var(--accent2);font-weight:600}
 .kv{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #232834;font-size:13px;gap:8px}
 .kv:last-child{border-bottom:none}
 .kv .k{color:var(--muted);flex-shrink:0}
@@ -78,891 +78,825 @@ button{font-family:inherit;cursor:pointer}
 .bar>i{display:block;height:100%;background:var(--accent2);border-radius:3px}
 .memory-item{border-left:2px solid var(--accent);padding:5px 9px;margin-bottom:6px;background:#161922;border-radius:0 8px 8px 0;font-size:12.5px;color:#c5cad8}
 
-/* 创建界面 */
-#creation{position:fixed;inset:0;background:var(--bg);z-index:100;overflow-y:auto;padding:22px 16px calc(22px + var(--safe));display:none}
+#creation{position:fixed;inset:0;background:var(--bg);z-index:100;overflow-y:auto;padding:calc(22px + var(--safe-top)) 16px calc(22px + var(--safe-bottom));display:none;-webkit-overflow-scrolling:touch}
 #creation.show{display:block}
 #creation h1{font-size:19px;margin:0 0 4px;letter-spacing:1px}
 #creation .sub{color:var(--muted);font-size:12px;margin-bottom:20px;line-height:1.6}
 .field{margin-bottom:16px}
-.field label{display:block;font-size:12px;color:var(--accent2);margin-bottom:6px;letter-spacing:.4px;font-weight:600}
+.field label{display:block;font-size:12px;color:var(--accent2);margin-bottom:6px;font-weight:600}
 .field input{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
-.field input:focus{border-color:var(--accent)}
 .api-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px}
 .api-card input{margin-bottom:7px}
 .api-card input:last-of-type{margin-bottom:0}
 
-/* 选项卡片 —— 关键：详情在卡片流内，不覆盖 */
 .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}
-.opt-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color .15s}
+.opt-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
 .opt-card.sel{border-color:var(--accent2);background:#1c1f2a}
 .opt-head{width:100%;background:none;border:none;color:var(--text);padding:8px 9px 6px;text-align:left;display:block;position:relative}
 .opt-head b{font-weight:600;font-size:12px;display:block;padding-right:16px;line-height:1.35}
 .opt-head .src{display:block;font-size:10px;color:var(--muted);margin-top:2px}
-.opt-head .chk{position:absolute;top:6px;right:7px;font-size:11px;color:var(--accent2);opacity:0;font-weight:700;transition:opacity .15s}
+.opt-head .chk{position:absolute;top:6px;right:7px;font-size:11px;color:var(--accent2);opacity:0;font-weight:700}
 .opt-card.sel .opt-head .chk{opacity:1}
 .opt-detail{display:none;padding:0 9px 6px}
 .opt-card.expanded .opt-detail{display:block}
 .opt-detail .row{font-size:10.5px;line-height:1.55;margin-top:5px;color:#b8bfd0}
-.opt-detail .row b{color:var(--accent2);font-weight:600;display:inline-block;margin-right:4px}
+.opt-detail .row b{color:var(--accent2);font-weight:600;margin-right:4px}
 .opt-detail .row.cost b{color:#d67a7a}
-.opt-toggle{display:block;width:100%;background:transparent;border:none;border-top:1px dashed #232834;color:var(--muted);font-size:10px;padding:4px 0;text-align:center;letter-spacing:.5px;line-height:1.4}
-.opt-toggle:active{background:#222736;color:var(--accent2)}
-
+.opt-toggle{display:block;width:100%;background:transparent;border:none;border-top:1px dashed #232834;color:var(--muted);font-size:10px;padding:4px 0;text-align:center}
 .cnt{font-size:11px;color:var(--muted);font-weight:400}
 #startBtn{width:100%;background:var(--accent);border:none;color:#fff;padding:13px;border-radius:12px;font-size:15px;font-weight:700;letter-spacing:1px;margin-top:6px}
 .note{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);padding:26px 0;font-size:13px}
 
-/* 模态 */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:none;align-items:center;justify-content:center;padding:14px}
 .overlay.show{display:flex}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:420px;max-height:86dvh;overflow-y:auto;padding:20px}
-.modal h2{margin:0 0 14px;font-size:16px;letter-spacing:.5px}
-.modal .field{margin-bottom:12px}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:460px;max-height:88dvh;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.modal h2{margin:0 0 10px;font-size:16px}
+.modal .field{margin-bottom:11px}
 .modal .field label{font-size:11px;margin-bottom:4px}
 .modal .field input{font-size:13px;padding:9px 11px}
-.modal .btn{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:11px;border-radius:10px;font-size:13.5px;margin-bottom:8px}
+.modal .btn{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:10px;font-size:13px;margin-bottom:8px}
 .modal .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .modal .btn.warn{background:#2a1616;border-color:#5a2a2a;color:#e88}
-.modal .btn:active{opacity:.75}
+.set-tabs{display:flex;gap:6px;margin-bottom:12px}
+.set-tabs button{flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:8px;border-radius:9px;font-size:12.5px}
+.set-tabs button.sel{color:var(--accent2);border-color:var(--accent2);background:#1c1f2a}
 
-/* 死亡遮罩 */
+/* 音乐面板 */
+.music-search{display:flex;gap:6px;margin-bottom:8px}
+.music-search input{flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:8px 10px;font-size:12.5px;outline:none}
+.music-search button{background:var(--surface2);border:1px solid var(--border);color:var(--accent2);border-radius:9px;padding:0 10px;font-size:11.5px}
+.music-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.file-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:9px;font-size:11.5px;cursor:pointer}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.now-playing{background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:10px;margin-bottom:8px}
+.m-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-meta{font-size:10.5px;color:var(--muted);margin-top:2px}
+.m-progress{display:flex;align-items:center;gap:6px;margin-top:8px}
+.m-progress span{font-size:10px;color:var(--muted);min-width:34px;text-align:center}
+.m-progress input{flex:1;accent-color:var(--accent2);height:4px}
+.m-controls{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px}
+.m-ctrl{background:var(--surface);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:13px}
+.m-ctrl.play{width:42px;height:42px;background:var(--accent);border-color:var(--accent);color:#fff;font-size:15px}
+.m-volume{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10.5px;color:var(--muted)}
+.m-volume input{flex:1;accent-color:var(--accent2)}
+.lyrics-box{margin-top:8px;background:#0d0f14;border:1px solid var(--border);border-radius:11px;height:140px;overflow-y:auto;padding:10px 8px;text-align:center;scroll-behavior:smooth}
+.lyric-line{font-size:12px;color:#6e7689;padding:5px 3px;cursor:pointer;line-height:1.45;border-radius:6px}
+.lyric-line.active{color:var(--accent2);font-size:13.5px;font-weight:600;text-shadow:0 0 12px rgba(232,163,61,.3)}
+.lyric-line.hit{background:rgba(232,163,61,.16)}
+.lyric-empty{color:var(--muted);font-size:11.5px;padding:46px 8px}
+.track-list{margin-top:8px;border:1px solid var(--border);border-radius:11px;background:#0d0f14;max-height:165px;overflow-y:auto}
+.track-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #1b1f29}
+.track-item:last-child{border-bottom:none}
+.track-item.current{background:#181c26}
+.track-item.current .ti-name{color:var(--accent2);font-weight:600}
+.ti-main{min-width:0;flex:1}
+.ti-name{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti-sub{font-size:10px;color:var(--muted);margin-top:1px}
+.ti-ops{display:flex;gap:4px;flex-shrink:0}
+.ti-play,.ti-del{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:28px;height:28px;border-radius:8px;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0}
+.ti-del{color:#d67a7a}
+.music-empty{text-align:center;color:var(--muted);font-size:11.5px;padding:20px 8px}
+
 #deathOverlay{position:fixed;inset:0;background:rgba(8,4,4,.92);z-index:300;display:none;align-items:center;justify-content:center;padding:24px}
 #deathOverlay.show{display:flex}
 .death-panel{text-align:center;max-width:340px;width:100%}
-.death-panel h1{font-size:24px;color:#c23b3b;letter-spacing:5px;margin:0 0 6px;text-shadow:0 0 20px rgba(194,59,59,.6)}
-.death-panel .sub{color:#8b6a6a;font-size:12px;letter-spacing:2px;margin-bottom:24px}
-.death-panel p{color:#b8a4a4;font-size:13.5px;line-height:1.7;margin-bottom:24px}
-.death-panel .btn{width:100%;padding:13px;border-radius:10px;font-size:14px;margin-bottom:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:600}
+.death-panel h1{font-size:24px;color:#c23b3b;letter-spacing:5px;margin:0 0 6px}
+.death-panel .sub{color:#8b6a6a;font-size:12px;letter-spacing:2px;margin-bottom:22px}
+.death-panel p{color:#b8a4a4;font-size:13.5px;line-height:1.7;margin-bottom:22px}
+.death-panel .btn{width:100%;padding:12px;border-radius:10px;font-size:14px;margin-bottom:9px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:600}
 .death-panel .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.death-panel .btn:active{opacity:.75}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <div class="topbar">
-    <div class="title" id="worldTitle">轮回乐园 · 未签约</div>
-    <div class="meta" id="topMeta">Lv.<b>0</b> · 币<b>0</b> · 源<b>0%</b></div>
-    <button class="gearBtn" id="gearBtn">⚙</button>
-  </div>
+  <div class="topbar">
+    <div class="title" id="worldTitle">轮回乐园 · 未签约</div>
+    <div class="meta" id="topMeta">Lv.<b>0</b> · 币<b>0</b> · 源<b>0%</b></div>
+    <button class="gearBtn" id="gearBtn">⚙</button>
+  </div>
 
-  <div id="feed"></div>
-  <div id="choices"></div>
+  <div id="feed"></div>
+  <div id="choices"></div>
 
-  <div id="inputBar">
-    <textarea id="userInput" rows="1" placeholder="你要做什么？输入行动或对话…"></textarea>
-    <button id="sendBtn">发送</button>
-  </div>
+  <audio id="audio" preload="metadata" playsinline webkit-playsinline></audio>
 
-  <div class="tabbar">
-    <button class="tab" data-drawer="character"><span class="ico">◈</span>角色</button>
-    <button class="tab" data-drawer="team"><span class="ico">⚔</span>队友</button>
-    <button class="tab" data-drawer="items"><span class="ico">◫</span>物品</button>
-    <button class="tab" data-drawer="memory"><span class="ico">◉</span>记忆</button>
-  </div>
+  <div id="miniPlayer">
+    <div class="mini-info" id="miniInfo">
+      <div class="mini-title" id="miniTitle">音乐库</div>
+      <div class="mini-lyric" id="miniLyric">点击管理音乐</div>
+    </div>
+    <button class="mini-btn" id="miniPlay">▶</button>
+    <button class="mini-btn" id="miniList">☰</button>
+  </div>
+
+  <div id="inputBar">
+    <textarea id="userInput" rows="1" placeholder="你要做什么？输入行动或对话…"></textarea>
+    <button id="sendBtn">发送</button>
+  </div>
+
+  <div class="tabbar">
+    <button class="tab" data-drawer="character"><span class="ico">◈</span>角色</button>
+    <button class="tab" data-drawer="team"><span class="ico">⚔</span>队友</button>
+    <button class="tab" data-drawer="items"><span class="ico">◫</span>物品</button>
+    <button class="tab" data-drawer="memory"><span class="ico">◉</span>记忆</button>
+  </div>
 </div>
 
 <div id="drawerMask"></div>
 <div id="drawer">
-  <div class="drawer-handle"></div>
-  <div class="drawer-header"><h3 id="drawerTitle">角色</h3><button class="drawer-close" id="drawerClose">×</button></div>
-  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-handle"></div>
+  <div class="drawer-header"><h3 id="drawerTitle">角色</h3><button class="drawer-close" id="drawerClose">×</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
 </div>
 
 <div class="overlay" id="settingsOverlay">
-  <div class="modal">
-    <h2>设置</h2>
-    <div class="field"><label>API 端点</label><input id="setEndpoint" placeholder="https://open.bigmodel.cn/api/paas/v4/chat/completions"></div>
-    <div class="field"><label>Model ID</label><input id="setModel" placeholder="glm-4.7-flash"></div>
-    <div class="field"><label>API Key</label><input id="setApiKey" type="password" placeholder="智谱 API Key"></div>
-    <button class="btn primary" id="saveSettings">保存设置</button>
-    <button class="btn" id="backToCreation">返回角色创建</button>
-    <button class="btn" id="rollbackLast">回到上一个选择</button>
-    <button class="btn warn" id="resetAll">重置全部存档</button>
-    <button class="btn" id="closeSettings">关闭</button>
-  </div>
+  <div class="modal">
+    <h2>设置</h2>
+    <div class="set-tabs">
+      <button type="button" data-tab="api" class="sel">接口</button>
+      <button type="button" data-tab="music">音乐</button>
+      <button type="button" data-tab="save">存档</button>
+    </div>
+
+    <div id="setTabApi">
+      <div class="field"><label>API 端点</label><input id="setEndpoint" placeholder="https://你的worker.workers.dev"></div>
+      <div class="field"><label>Model ID</label><input id="setModel" placeholder="glm-4.7-flash"></div>
+      <div class="field"><label>API Key</label><input id="setApiKey" type="password" placeholder="智谱 API Key"></div>
+      <button class="btn primary" id="saveSettings">保存接口设置</button>
+    </div>
+
+    <div id="setTabMusic" style="display:none">
+      <div class="music-search">
+        <input id="musicSearch" type="search" placeholder="实时搜索歌曲 / 歌词...">
+        <button id="onlineLrcBtn" type="button">在线词</button>
+      </div>
+      <div class="music-actions">
+        <label class="file-btn">＋ 导入音乐<input id="audioFileInput" type="file" accept="audio/*" multiple></label>
+        <label class="file-btn">＋ 导入 LRC<input id="lrcFileInput" type="file" accept=".lrc,.txt,text/plain" multiple></label>
+        <button class="file-btn" id="pasteLrcBtn" type="button">粘贴 LRC</button>
+      </div>
+
+      <div class="now-playing">
+        <div class="m-title" id="mTitle">未选择歌曲</div>
+        <div class="m-meta" id="mMeta">支持普通 mp3 / m4a / wav / flac / ogg</div>
+        <div class="m-progress">
+          <span id="mCur">00:00</span>
+          <input id="mProgress" type="range" min="0" max="100" value="0" step="0.1">
+          <span id="mDur">00:00</span>
+        </div>
+        <div class="m-controls">
+          <button class="m-ctrl" id="mPrev">⏮</button>
+          <button class="m-ctrl play" id="mPlay">▶</button>
+          <button class="m-ctrl" id="mNext">⏭</button>
+          <button class="m-ctrl" id="mMode">🔁</button>
+        </div>
+        <div class="m-volume">
+          <span>音量</span>
+          <input id="mVolume" type="range" min="0" max="1" step="0.01" value="1">
+        </div>
+      </div>
+
+      <div class="lyrics-box" id="mLyricsBox">
+        <div class="lyric-empty">导入音乐和 LRC 后，这里会实时滚动显示歌词</div>
+      </div>
+
+      <div class="track-list" id="mTrackList">
+        <div class="music-empty">音乐库为空，先导入本地音乐</div>
+      </div>
+      <div class="note">音乐保存在当前浏览器本地，不会上传。若之前旧页面导入过音乐，因为域名不同需要在这里重新导入一次；之后会永久保留。</div>
+    </div>
+
+    <div id="setTabSave" style="display:none">
+      <button class="btn" id="backToCreation">返回角色创建</button>
+      <button class="btn" id="rollbackLast">回到上一个选择</button>
+      <button class="btn warn" id="resetAll">重置全部存档</button>
+    </div>
+
+    <button class="btn" id="closeSettings">关闭并返回游戏</button>
+  </div>
 </div>
 
 <div id="deathOverlay">
-  <div class="death-panel">
-    <h1>契约终止</h1>
-    <div class="sub">— 你死了 —</div>
-    <p id="deathText">轮回乐园记录下了你的死亡。但契约者并非没有第二次机会。</p>
-    <button class="btn primary" id="deathRollback">回到上一个选项</button>
-    <button class="btn" id="deathRebirth">重新缔结契约</button>
-  </div>
+  <div class="death-panel">
+    <h1>契约终止</h1>
+    <div class="sub">— 你死了 —</div>
+    <p id="deathText">轮回乐园记录下了你的死亡。但契约者并非没有第二次机会。</p>
+    <button class="btn primary" id="deathRollback">回到上一个选项</button>
+    <button class="btn" id="deathRebirth">重新缔结契约</button>
+  </div>
 </div>
 
 <div id="creation">
-  <h1>缔结契约</h1>
-  <div class="sub">天赋、出生与喜好均可多选。点击卡片选中，点击卡片底部「详情 ▾」展开完整效果说明。</div>
-
-  <div class="field">
-    <label>契约者代号</label>
-    <input id="cName" maxlength="16" placeholder="例如：夜航">
-  </div>
-
-  <div class="field api-card">
-    <label style="margin-bottom:10px">接口配置 · 个人 API</label>
-    <input id="apiEndpoint" placeholder="API 端点，默认 https://open.bigmodel.cn/api/paas/v4/chat/completions">
-    <input id="apiModel" placeholder="Model ID，默认 glm-4.7-flash">
-    <input id="apiKeyInput" type="password" placeholder="API Key（仅保存在本机浏览器）">
-    <div class="note">三项写入本机 localStorage。端点或 Model 留空则用智谱默认值。不填 Key 进入离线演示模式。</div>
-  </div>
-
-  <div class="field">
-    <label>天赋 · 可多选 <span class="cnt" id="cntTalent"></span></label>
-    <div class="opt-grid" id="talentGrid"></div>
-  </div>
-
-  <div class="field">
-    <label>出生 · 可多选 <span class="cnt" id="cntOrigin"></span></label>
-    <div class="opt-grid" id="originGrid"></div>
-  </div>
-
-  <div class="field">
-    <label>喜好 · 可多选 <span class="cnt" id="cntLike"></span></label>
-    <div class="opt-grid" id="likeGrid"></div>
-  </div>
-
-  <button id="startBtn">签订契约，进入乐园</button>
+  <h1>缔结契约</h1>
+  <div class="sub">天赋、出生与喜好均可多选。点击卡片选中，点击底部「详情 ▾」展开完整说明。</div>
+  <div class="field">
+    <label>契约者代号</label>
+    <input id="cName" maxlength="16" placeholder="例如：夜航">
+  </div>
+  <div class="field api-card">
+    <label style="margin-bottom:10px">接口配置 · 个人 API</label>
+    <input id="apiEndpoint" placeholder="API 端点，例如 https://curly-glade-a52d.2542790325.workers.dev">
+    <input id="apiModel" placeholder="Model ID，默认 glm-4.7-flash">
+    <input id="apiKeyInput" type="password" placeholder="API Key（仅保存在本机浏览器）">
+    <div class="note">端点填你的 Worker 根地址，不要加 /chat/completions。不填 Key 进入离线演示模式。</div>
+  </div>
+  <div class="field">
+    <label>天赋 · 可多选 <span class="cnt" id="cntTalent"></span></label>
+    <div class="opt-grid" id="talentGrid"></div>
+  </div>
+  <div class="field">
+    <label>出生 · 可多选 <span class="cnt" id="cntOrigin"></span></label>
+    <div class="opt-grid" id="originGrid"></div>
+  </div>
+  <div class="field">
+    <label>喜好 · 可多选 <span class="cnt" id="cntLike"></span></label>
+    <div class="opt-grid" id="likeGrid"></div>
+  </div>
+  <button id="startBtn">签订契约，进入乐园</button>
 </div>
 
 <script>
-/* ============================================================
-   0. 工具
-   ============================================================ */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ============================================================
-   1. 选项库
-   ============================================================ */
+/* Capacitor */
+function isNativePlatform(){
+  const C = window.Capacitor;
+  if(!C) return false;
+  if(typeof C.isNativePlatform === 'function') return C.isNativePlatform();
+  if(typeof C.getPlatform === 'function') return C.getPlatform() !== 'web';
+  return false;
+}
+function getCapPlugin(name){
+  const C = window.Capacitor;
+  if(!C) return null;
+  if(C.Plugins && C.Plugins[name]) return C.Plugins[name];
+  if(typeof C.registerPlugin === 'function'){
+    try{ return C.registerPlugin(name); }catch(e){}
+  }
+  return null;
+}
+
+/* 选项库 */
 const TALENTS = [
-  { name:'基因锁潜质', source:'无限恐怖', effect:'生死边缘开启基因锁的阈值降低。每阶突破所需的濒死压力减少，开锁后基础属性增幅更显著。', trigger:'受到致命伤害、目睹队友濒死、主动迎战远超自身位阶的敌人时，进行基因锁判定。', cost:'开锁瞬间承受剧烈精神冲击，短时间精神力清零；失败则陷入本能失控，短暂攻击附近一切目标。' },
-  { name:'恐惧免疫', source:'惊悚乐园', effect:'恐怖场景下精神力消耗减半，san 值下降速度减缓。对不可名状类精神污染有天然抗性。', trigger:'进入恐怖副本、遭遇精神系攻击、目睹血腥或超自然现象时自动生效。', cost:'对恐惧的钝感是双刃剑，可能错过危险直觉类预警，在需要靠恐惧逃命的场合反应偏慢。' },
-  { name:'规则洞悉', source:'死亡万花筒', effect:'阅读规则文本时自动标出逻辑漏洞和矛盾点。规则类即死判定可获一次延缓，将即死改为重伤或濒死。', trigger:'进入规则怪谈类副本、阅读任何书面规则、听到 NPC 口述规则时自动触发。', cost:'延缓仅一次，且不会告知规则完整内容；过度依赖洞悉可能忽略规则之外的物理危险。' },
-  { name:'世界之源亲和', source:'轮回乐园', effect:'探索行为获得的世界之源小幅上浮。结算时综合评价更容易向上浮动一档。', trigger:'首次进入副本、发现隐藏区域、完成支线探索、与副本核心 NPC 建立联系时触发。', cost:'亲和会吸引乐园公证体系的额外关注，高风险高回报副本的强制参与概率上升。' },
-  { name:'轮回残留', source:'十日终焉', effect:'进入循环类副本时，保留上一轮的部分模糊记忆。可在第二轮预判部分事件走向和死亡节点。', trigger:'副本重置、时间循环开始、轮回类任务触发时自动激活。', cost:'残留记忆模糊且不完整，可能误导判断；在非循环副本中无效，占用一个天赋位。' },
-  { name:'观众凝视', source:'我在惊悚游戏里封神', effect:'被观众关注，通关奖励中额外获得一件观众投赠的物品或信息。NPC 对你的态度更极端，要么更友善，要么更恶意。', trigger:'做出高观赏性行为（极限反杀、大胆解谜、戏剧性抉择）时触发观众反馈。', cost:'高关注也高仇恨。其他契约者和副本原生恶意存在会更倾向于优先针对你。' },
-  { name:'黑塔适应', source:'地球上线', effect:'对游戏化规则、玩家系统、数值面板的适应速度大幅提升。学习新规则所需时间缩短。', trigger:'进入带有游戏化特征的副本、接触玩家系统、首次面对新规则体系时自动生效。', cost:'对非游戏化的原始恐怖和纯粹肉体暴力没有加成，可能因过度依赖面板而低估无规则威胁。' },
-  { name:'妖怪亲和', source:'从姑获鸟开始', effect:'非人存在（妖怪、精怪、异形）对你有基础信任，交涉成功率提升。妖怪类 NPC 更可能提供隐藏信息。', trigger:'与妖怪类 NPC 首次接触、进入妖怪/神话类副本、进行非人交涉时触发。', cost:'人类阵营的某些组织会将你视为异常，人类 NPC 的初始信任可能降低。' },
-  { name:'进化因子', source:'王牌进化', effect:'身体受伤后恢复速度加快，对毒、污染、异变的抗性成长更快。多次受伤后可能触发适应性进化。', trigger:'承受伤害、接触污染源、在极端环境中生存时累积进化进度。', cost:'进化方向不可控，可能在关键时刻触发不利变异；进化进度越高，被研究型敌人盯上的概率越大。' },
-  { name:'武装直觉', source:'无尽武装', effect:'使用任何武器和装备时上手速度加快，更快摸清隐藏属性和最佳使用方式。装备耐久消耗减缓。', trigger:'拾取、购买、缴获新装备后自动触发快速上手判定。', cost:'对无武装场景（空手、规则杀、精神战）没有任何帮助。' },
-  { name:'画中警觉', source:'画怖', effect:'对图像、绘画、屏幕、倒影类视觉陷阱高度警觉。不易被画面误导或诱导。', trigger:'看到任何图像媒介（画作、照片、监控画面、镜中倒影）时自动触发警觉判定。', cost:'对非视觉类诡异（声音、气味、触觉）没有额外防护，可能因过度关注画面而忽略其他感官线索。' },
-  { name:'子夜感知', source:'子夜鸮', effect:'夜间与黑暗环境中感知范围扩大，听觉和触觉敏锐度提升。夜行类判定获得加成。', trigger:'环境光照低于阈值、进入黑暗区域、夜间行动时自动生效。', cost:'强光环境下感知反而受到干扰，白天或照明充足的场景中无加成。' },
-  { name:'诸天穿行', source:'诸天尽头', effect:'位面穿越后的适应期缩短，跨界后遗症（属性临时下降、方向感错乱、记忆模糊）显著减轻。', trigger:'进入新世界、世界切换、位面传送时自动触发。', cost:'对留在原地的深度探索没有帮助；频繁穿行可能削弱对单一世界的归属感和 NPC 长期关系。' },
-  { name:'玩家本能', source:'玩家凶猛', effect:'对其他契约者的恶意和杀意有直觉。在玩家对抗中更容易预判对方的攻击意图和逃跑路线。', trigger:'进入多玩家同场副本、与其他契约者近距离接触、被敌意锁定时触发。', cost:'对原生 NPC 和副本怪物无效；过度警觉可能导致误判友方玩家的意图，破坏合作。' },
-  { name:'末日预兆', source:'诸界末日在线', effect:'对大规模灾难、副本崩溃、群体死亡事件有提前感知。可在灾难发生前一轮行动中做出准备。', trigger:'副本即将进入不可逆崩溃、天灾级事件倒计时、大规模 NPC 死亡潮前夕触发。', cost:'预兆只给方向不给细节，且无法阻止灾难本身。频繁接收负面预兆会累积精神压力。' },
-  { name:'薄雾之躯', source:'薄雾', effect:'对身体异变、寄生、同化类攻击的耐受力大幅提升。被污染后保留自我意识的时间延长。', trigger:'接触污染源、被异变生物攻击、进入薄雾/侵蚀类环境时自动触发抗性判定。', cost:'耐受力不等于免疫，污染仍会累积；对纯粹物理伤害和规则即死没有防护。' },
-  { name:'加载加速', source:'游戏加载中', effect:'进入新副本后的规则学习期缩短，更快理解当前世界的核心机制和禁忌。', trigger:'副本开场、新规则揭示、世界切换后的前几轮行动中自动生效。', cost:'加速学习只给理解不给熟练；理解规则不等于能立刻执行到位，操作层面仍需时间。' },
-  { name:'游客体质', source:'惊悚旅游团', effect:'在陌生环境和团队行动中的生存能力提升。迷路、掉队、被团队遗漏的风险降低。', trigger:'团队移动、陌生地形探索、与队友分散时自动触发。', cost:'对独狼玩法加成有限；过度依赖团队安全网可能在被迫单独行动时产生不适应。' },
-  { name:'楚轩式逻辑', source:'无限恐怖', effect:'推理与计划能力突出。解谜类判定获得加成，能更快从零散信息中拼出因果链。', trigger:'面对谜题、规则矛盾、NPC 谎言、需要制定多步计划时触发。', cost:'逻辑强不等于行动力强；在需要直觉冲动或情感共鸣的场景中，过度理性可能导致误判。' },
-  { name:'解构恐惧', source:'惊悚乐园', effect:'能把恐怖场景审美化、结构化，从中额外读出线索。恐惧不再纯粹是负面体验，而是信息来源。', trigger:'进入恐怖副本、目睹恐怖场景、面对精神污染时触发解构判定。', cost:'解构意味着抽离，可能降低对队友恐惧情绪的共情能力，影响团队士气。' },
-  { name:'共情共鸣', source:'轮回乐园', effect:'更容易获得 NPC 与队友的信任。魅力判定获得加成，初次交涉时对方态度上浮一档。', trigger:'首次与 NPC 对话、队友关系判定、需要说服或安抚他人时触发。', cost:'高共情也意味着更容易被情感操纵；恶意 NPC 可能利用你的信任设局。' }
+  { name:'基因锁潜质', source:'无限恐怖', effect:'生死边缘开启基因锁的阈值降低。每阶突破所需的濒死压力减少，开锁后基础属性增幅更显著。', trigger:'受到致命伤害、目睹队友濒死、主动迎战远超自身位阶的敌人时，进行基因锁判定。', cost:'开锁瞬间承受剧烈精神冲击，短时间精神力清零；失败则陷入本能失控，短暂攻击附近一切目标。' },
+  { name:'恐惧免疫', source:'惊悚乐园', effect:'恐怖场景下精神力消耗减半，san 值下降速度减缓。对不可名状类精神污染有天然抗性。', trigger:'进入恐怖副本、遭遇精神系攻击、目睹血腥或超自然现象时自动生效。', cost:'对恐惧的钝感是双刃剑，可能错过危险直觉类预警，在需要靠恐惧逃命的场合反应偏慢。' },
+  { name:'规则洞悉', source:'死亡万花筒', effect:'阅读规则文本时自动标出逻辑漏洞和矛盾点。规则类即死判定可获一次延缓，将即死改为重伤或濒死。', trigger:'进入规则怪谈类副本、阅读任何书面规则、听到 NPC 口述规则时自动触发。', cost:'延缓仅一次，且不会告知规则完整内容；过度依赖洞悉可能忽略规则之外的物理危险。' },
+  { name:'世界之源亲和', source:'轮回乐园', effect:'探索行为获得的世界之源小幅上浮。结算时综合评价更容易向上浮动一档。', trigger:'首次进入副本、发现隐藏区域、完成支线探索、与副本核心 NPC 建立联系时触发。', cost:'亲和会吸引乐园公证体系的额外关注，高风险高回报副本的强制参与概率上升。' },
+  { name:'轮回残留', source:'十日终焉', effect:'进入循环类副本时，保留上一轮的部分模糊记忆。可在第二轮预判部分事件走向和死亡节点。', trigger:'副本重置、时间循环开始、轮回类任务触发时自动激活。', cost:'残留记忆模糊且不完整，可能误导判断；在非循环副本中无效，占用一个天赋位。' },
+  { name:'观众凝视', source:'我在惊悚游戏里封神', effect:'被观众关注，通关奖励中额外获得一件观众投赠的物品或信息。NPC 对你的态度更极端。', trigger:'做出高观赏性行为时触发观众反馈。', cost:'高关注也高仇恨，其他契约者和副本恶意存在会更倾向针对你。' },
+  { name:'黑塔适应', source:'地球上线', effect:'对游戏化规则、玩家系统、数值面板的适应速度大幅提升。', trigger:'进入游戏化副本、接触玩家系统时自动生效。', cost:'对非游戏化的原始恐怖和纯粹肉体暴力没有加成。' },
+  { name:'妖怪亲和', source:'从姑获鸟开始', effect:'非人存在对你有基础信任，交涉成功率提升，妖怪类 NPC 更可能提供隐藏信息。', trigger:'与妖怪类 NPC 首次接触、进入妖怪/神话类副本时触发。', cost:'人类阵营某些组织会将你视为异常，人类 NPC 初始信任可能降低。' },
+  { name:'进化因子', source:'王牌进化', effect:'身体受伤后恢复速度加快，对毒、污染、异变的抗性成长更快。', trigger:'承受伤害、接触污染源、极端环境中生存时累积进化进度。', cost:'进化方向不可控，可能在关键时刻触发不利变异。' },
+  { name:'武装直觉', source:'无尽武装', effect:'使用武器和装备时上手速度加快，更快摸清隐藏属性，装备耐久消耗减缓。', trigger:'拾取、购买、缴获新装备后自动触发快速上手判定。', cost:'对无武装场景没有帮助。' },
+  { name:'画中警觉', source:'画怖', effect:'对图像、绘画、屏幕、倒影类视觉陷阱高度警觉，不易被画面误导。', trigger:'看到任何图像媒介时自动触发警觉判定。', cost:'对声音、气味、触觉类诡异没有额外防护。' },
+  { name:'子夜感知', source:'子夜鸮', effect:'夜间与黑暗环境中感知范围扩大，听觉和触觉敏锐度提升。', trigger:'环境光照低于阈值、进入黑暗区域、夜间行动时自动生效。', cost:'强光环境下感知反而受到干扰。' },
+  { name:'诸天穿行', source:'诸天尽头', effect:'位面穿越后的适应期缩短，跨界后遗症显著减轻。', trigger:'进入新世界、世界切换、位面传送时自动触发。', cost:'对留在原地的深度探索没有帮助。' },
+  { name:'玩家本能', source:'玩家凶猛', effect:'对其他契约者的恶意和杀意有直觉，在玩家对抗中更容易预判对方意图。', trigger:'进入多玩家同场副本、被敌意锁定时触发。', cost:'对原生 NPC 和副本怪物无效，过度警觉可能误判友方。' },
+  { name:'末日预兆', source:'诸界末日在线', effect:'对大规模灾难、副本崩溃、群体死亡事件有提前感知。', trigger:'副本即将进入不可逆崩溃、天灾级事件倒计时前夕触发。', cost:'预兆只给方向不给细节，且无法阻止灾难本身。' },
+  { name:'薄雾之躯', source:'薄雾', effect:'对身体异变、寄生、同化类攻击的耐受力大幅提升。', trigger:'接触污染源、被异变生物攻击、进入侵蚀类环境时触发。', cost:'耐受力不等于免疫，污染仍会累积。' },
+  { name:'加载加速', source:'游戏加载中', effect:'进入新副本后的规则学习期缩短，更快理解当前世界的核心机制和禁忌。', trigger:'副本开场、新规则揭示时自动生效。', cost:'加速学习只给理解不给熟练。' },
+  { name:'游客体质', source:'惊悚旅游团', effect:'在陌生环境和团队行动中的生存能力提升，迷路、掉队、被遗漏的风险降低。', trigger:'团队移动、陌生地形探索、与队友分散时触发。', cost:'对独狼玩法加成有限。' },
+  { name:'楚轩式逻辑', source:'无限恐怖', effect:'推理与计划能力突出，解谜类判定获得加成，能更快拼出因果链。', trigger:'面对谜题、规则矛盾、NPC 谎言、多步计划时触发。', cost:'逻辑强不等于行动力强，在需要直觉冲动的场景中可能误判。' },
+  { name:'解构恐惧', source:'惊悚乐园', effect:'能把恐怖场景审美化、结构化，从中额外读出线索。', trigger:'进入恐怖副本、目睹恐怖场景、面对精神污染时触发。', cost:'解构意味着抽离，可能降低对队友恐惧情绪的共情能力。' },
+  { name:'共情共鸣', source:'轮回乐园', effect:'更容易获得 NPC 与队友的信任，魅力判定获得加成。', trigger:'首次与 NPC 对话、队友关系判定、需要说服或安抚他人时触发。', cost:'高共情也意味着更容易被情感操纵。' }
 ];
 
 const ORIGINS = [
-  { name:'主神空间候补', source:'无限恐怖', effect:'对轮回本身有本能的熟悉感。进入副本后更快理解主神/乐园的任务逻辑和奖惩规则。', trigger:'阅读任务简报、面对乐园系统提示、进入新副本时触发。', cost:'候补身份可能吸引主神空间的额外注意，高难度任务分配概率上升。' },
-  { name:'恐怖片演员', source:'无限恐怖', effect:'对剧本式恐怖有职业性冷静。面对按照套路发展的恐怖事件时，精神消耗更低。', trigger:'进入恐怖片类副本、遭遇经典恐怖桥段时自动生效。', cost:'对不按套路出牌的原创恐怖或规则怪谈没有加成，可能因预判失误而陷入被动。' },
-  { name:'剧本杀玩家', source:'惊悚乐园', effect:'对设定和隐藏规则敏感。在规则类副本中更快找到文本之外的隐含逻辑。', trigger:'阅读规则、听取 NPC 陈述、发现规则矛盾时触发。', cost:'习惯找漏洞可能让你在需要严格遵守规则的场合过度冒险；GM 式思维在真实生死场中可能失灵。' },
-  { name:'契约者', source:'轮回乐园', effect:'已与乐园签过约，世界之源获取效率小幅提升。乐园公证体系对你的态度更友好。', trigger:'结算评价、世界之源结算、与乐园系统交互时自动生效。', cost:'旧契约可能附带未清的债务或旧任务，在特定副本中会被追索。' },
-  { name:'门内幸存者', source:'死亡万花筒', effect:'对门、钥匙、规则禁忌类元素有本能警觉。进入规则怪谈副本时，初始精神压力更低。', trigger:'面对门类场景、规则类即死判定、禁忌触发时自动触发。', cost:'幸存者身份可能吸引门类副本的额外关注，更高难度的门出现的概率上升。' },
-  { name:'高考考生', source:'全球高考', effect:'在考试/限时/评分类副本中表现更稳定。限时压力下的判断力下降幅度更小。', trigger:'限时任务、考试类副本、评分机制启动时自动生效。', cost:'对非考试类的自由探索副本没有加成；应试思维可能让你过度关注标准答案而忽略其他生路。' },
-  { name:'黑塔登陆者', source:'地球上线', effect:'游戏化规则已刻进本能。对玩家系统、数值面板、排行榜机制的适应速度极快。', trigger:'进入游戏化副本、面对玩家对抗、接触黑塔类系统时触发。', cost:'对非游戏化的原始恐怖和规则怪谈没有加成，面板思维可能低估无数据化的威胁。' },
-  { name:'十日轮回者', source:'十日终焉', effect:'对重复的日常和循环结构高度警觉。能在第二轮开始前就察觉哪里不对。', trigger:'进入循环类副本、日常重置、时间回溯时触发警觉判定。', cost:'警觉本身消耗精力；在正常副本中可能因过度寻找循环痕迹而分心。' },
-  { name:'惊悚游戏主播', source:'我在惊悚游戏里封神', effect:'习惯被观看，在观众存在时表现更稳定。观众互动类机制中更容易获得正面反馈。', trigger:'有观众/直播/围观机制的副本、做出公开表演性行为时触发。', cost:'对无人观看的孤独副本适应性较差；过度在意观众评价可能导致冒险决策。' },
-  { name:'姑获鸟之后', source:'从姑获鸟开始', effect:'身上有妖怪印记，非人存在对你多一层特殊的注视。妖怪类 NPC 的初始态度更复杂但也更可交涉。', trigger:'进入妖怪/神话副本、与非人存在首次接触时触发。', cost:'人类阵营中的某些猎妖组织会将你视为可疑对象。' },
-  { name:'病毒携带者', source:'王牌进化', effect:'体内有未完全激活的进化病毒，受伤后恢复速度略快，极端环境下有概率触发临时强化。', trigger:'重伤、极端环境、接触特定进化源时触发。', cost:'病毒可能失控，在精神力低下或身体崩溃时触发不利变异。' },
-  { name:'进化体', source:'最终进化', effect:'经历过一次不完整的进化，身体对再进化有记忆。适应新环境和抗性的成长速度略快。', trigger:'进入新副本、承受新类型伤害、接触新物质时触发。', cost:'不完整意味着存在缺陷，特定条件下可能触发旧进化痕迹的异常反应。' },
-  { name:'武装猎人', source:'无尽武装', effect:'靠装备活下来过，对武器有近乎本能的依赖和信任。装备类判定的初始成功率更高。', trigger:'使用武器、拾取装备、在武装冲突中时自动生效。', cost:'对缴械、无武装、规则禁止使用武器的场景适应性较差。' },
-  { name:'观画者', source:'画怖', effect:'对图像类诡异多一层警觉。看到画作、照片、屏幕画面时，更容易察觉其中隐藏的异常。', trigger:'接触任何图像媒介时触发警觉判定。', cost:'对声音、气味、触觉类诡异的敏感度没有提升，可能遗漏非视觉线索。' },
-  { name:'子夜行者', source:'子夜鸮', effect:'黑夜不再让你恐惧。夜间行动时判断力稳定，不会因黑暗产生额外的精神压力。', trigger:'夜间、黑暗环境、低光照场景中自动生效。', cost:'对强光环境的适应稍慢；在需要利用恐惧保持警觉的场合可能过于放松。' },
-  { name:'诸天旅人', source:'诸天尽头', effect:'对故乡的概念已经模糊，跨界时几乎没有归属感带来的精神拖累。世界切换的适应成本更低。', trigger:'世界切换、位面传送、离开副本时自动生效。', cost:'对留在某个世界深耕关系的收益可能低估；情感羁绊类剧情的初始投入度偏低。' },
-  { name:'游戏玩家', source:'玩家凶猛', effect:'把一切都当成游戏，包括死亡。面对死亡威胁时精神稳定性更高，不易崩溃。', trigger:'濒死、目睹队友死亡、面对不可战胜的敌人时触发精神稳定判定。', cost:'游戏心态可能让你低估真实死亡的不可逆性，在需要谨慎的场合做出冒险决策。' },
-  { name:'末日在线者', source:'诸界末日在线', effect:'对灾难有异于常人的钝感。大规模死亡和末日场景不会轻易击穿你的心理防线。', trigger:'灾难场景、大规模 NPC 死亡、末日类副本中自动生效。', cost:'钝感可能延迟你对小规模但致命危险的警觉；对个人层面的细腻威胁反应偏慢。' },
-  { name:'薄雾居民', source:'薄雾', effect:'从薄雾城市走出来，对异变和污染有耐受力。被侵蚀时保留自我意识的时间更长。', trigger:'进入污染环境、接触异变源、被侵蚀时触发抗性判定。', cost:'对非污染类威胁（纯粹暴力、规则杀）没有加成。' },
-  { name:'加载中玩家', source:'游戏加载中', effect:'总是在加载中的状态，适应新规则的速度很快。副本开场的迷茫期更短。', trigger:'进入新副本、规则首次揭示、世界切换时自动生效。', cost:'适应快不等于精通快；理解规则之后的操作精度和深度仍需时间积累。' },
-  { name:'惊悚旅游团团员', source:'惊悚旅游团', effect:'对行程、集合、掉队有职业性的警觉。团队行动中不易被遗漏，迷路风险降低。', trigger:'团队移动、集合点等待、陌生路线探索时触发。', cost:'对独自行动没有加成；过度依赖行程结构可能在自由探索中产生不安。' },
-  { name:'都市失踪者', source:'现实', effect:'对回去有执念。在涉及现实世界线索的副本中，获得额外信息的机会增加。', trigger:'出现现实世界关联线索、回归主题事件时触发。', cost:'执念可能被副本中的虚假出口利用，导致误判生路。' },
-  { name:'濒死幸存者', source:'现实', effect:'对死亡有异于常人的嗅觉。在即将遭遇致命危险前，有更大概率获得模糊的不对感。', trigger:'致命危险临近、死亡陷阱触发前触发预警判定。', cost:'预警模糊且不可控，可能产生误报；对非致命但关键的抉择没有帮助。' }
+  { name:'主神空间候补', source:'无限恐怖', effect:'对轮回本身有本能的熟悉感，更快理解任务逻辑和奖惩规则。', trigger:'阅读任务简报、进入新副本时触发。', cost:'高难度任务分配概率上升。' },
+  { name:'恐怖片演员', source:'无限恐怖', effect:'对剧本式恐怖有职业性冷静，面对套路化恐怖事件精神消耗更低。', trigger:'进入恐怖片类副本时自动生效。', cost:'对不按套路出牌的规则怪谈没有加成。' },
+  { name:'剧本杀玩家', source:'惊悚乐园', effect:'对设定和隐藏规则敏感，在规则类副本中更快找到隐含逻辑。', trigger:'阅读规则、发现规则矛盾时触发。', cost:'习惯找漏洞可能在需要严格遵守规则的场合过度冒险。' },
+  { name:'契约者', source:'轮回乐园', effect:'世界之源获取效率小幅提升，乐园公证体系对你的态度更友好。', trigger:'结算评价、与乐园系统交互时自动生效。', cost:'旧契约可能附带未清的债务或旧任务。' },
+  { name:'门内幸存者', source:'死亡万花筒', effect:'对门、钥匙、规则禁忌类元素有本能警觉，初始精神压力更低。', trigger:'面对门类场景、规则类即死判定时触发。', cost:'更高难度的门出现概率上升。' },
+  { name:'高考考生', source:'全球高考', effect:'在考试/限时/评分类副本中表现更稳定，限时压力下判断力下降幅度更小。', trigger:'限时任务、考试类副本、评分机制启动时生效。', cost:'对自由探索副本没有加成。' },
+  { name:'黑塔登陆者', source:'地球上线', effect:'游戏化规则已刻进本能，对玩家系统、数值面板、排行榜适应极快。', trigger:'进入游戏化副本、玩家对抗时触发。', cost:'对非游戏化原始恐怖没有加成。' },
+  { name:'十日轮回者', source:'十日终焉', effect:'对重复的日常和循环结构高度警觉，第二轮开始前就能察觉不对。', trigger:'进入循环类副本、日常重置时触发。', cost:'警觉本身消耗精力，在正常副本中可能分心。' },
+  { name:'惊悚游戏主播', source:'我在惊悚游戏里封神', effect:'习惯被观看，在观众存在时表现更稳定，观众互动机制中更易获得正面反馈。', trigger:'有观众/直播机制的副本、公开表演性行为时触发。', cost:'对无人观看的孤独副本适应性较差。' },
+  { name:'姑获鸟之后', source:'从姑获鸟开始', effect:'身上有妖怪印记，非人存在对你多一层特殊注视，妖怪 NPC 更可交涉。', trigger:'进入妖怪/神话副本、与非人存在接触时触发。', cost:'人类阵营猎妖组织会将你视为可疑对象。' },
+  { name:'病毒携带者', source:'王牌进化', effect:'体内有未完全激活的进化病毒，受伤后恢复速度略快，极端环境可能临时强化。', trigger:'重伤、极端环境、接触进化源时触发。', cost:'病毒可能失控，在精神力低下时触发不利变异。' },
+  { name:'进化体', source:'最终进化', effect:'经历过一次不完整的进化，身体对再进化有记忆，适应新环境略快。', trigger:'进入新副本、承受新类型伤害时触发。', cost:'特定条件下可能触发旧进化痕迹的异常反应。' },
+  { name:'武装猎人', source:'无尽武装', effect:'靠装备活下来过，装备类判定的初始成功率更高。', trigger:'使用武器、拾取装备、武装冲突时生效。', cost:'对缴械、无武装场景适应性较差。' },
+  { name:'观画者', source:'画怖', effect:'对图像类诡异多一层警觉，更容易察觉画面中的隐藏异常。', trigger:'接触任何图像媒介时触发警觉判定。', cost:'对声音、气味、触觉类诡异敏感度没有提升。' },
+  { name:'子夜行者', source:'子夜鸮', effect:'黑夜不再让你恐惧，夜间行动判断力稳定。', trigger:'夜间、黑暗环境、低光照场景中生效。', cost:'对强光环境适应稍慢。' },
+  { name:'诸天旅人', source:'诸天尽头', effect:'对故乡概念已经模糊，世界切换的适应成本更低。', trigger:'世界切换、位面传送、离开副本时生效。', cost:'情感羁绊类剧情初始投入度偏低。' },
+  { name:'游戏玩家', source:'玩家凶猛', effect:'把一切都当成游戏，包括死亡，面对死亡威胁时精神稳定性更高。', trigger:'濒死、目睹队友死亡时触发精神稳定判定。', cost:'可能低估真实死亡的不可逆性。' },
+  { name:'末日在线者', source:'诸界末日在线', effect:'对灾难有异于常人的钝感，大规模死亡不会轻易击穿心理防线。', trigger:'灾难场景、大规模 NPC 死亡时生效。', cost:'对个人层面的细腻威胁反应偏慢。' },
+  { name:'薄雾居民', source:'薄雾', effect:'对异变和污染有耐受力，被侵蚀时保留自我意识的时间更长。', trigger:'进入污染环境、被侵蚀时触发抗性判定。', cost:'对纯粹暴力、规则杀没有加成。' },
+  { name:'加载中玩家', source:'游戏加载中', effect:'总是在加载中的状态，适应新规则的速度很快，副本开场迷茫期更短。', trigger:'进入新副本、规则首次揭示时生效。', cost:'理解规则之后的操作精度仍需时间积累。' },
+  { name:'惊悚旅游团团员', source:'惊悚旅游团', effect:'对行程、集合、掉队有职业性警觉，团队行动中不易被遗漏。', trigger:'团队移动、集合点等待时触发。', cost:'对独自行动没有加成。' },
+  { name:'都市失踪者', source:'现实', effect:'对回去有执念，在涉及现实世界线索的副本中更容易获得额外信息。', trigger:'出现现实世界关联线索时触发。', cost:'执念可能被虚假出口利用。' },
+  { name:'濒死幸存者', source:'现实', effect:'对死亡有异于常人的嗅觉，致命危险前有更大概率获得模糊的不对感。', trigger:'致命危险临近、死亡陷阱触发前触发预警。', cost:'预警模糊且不可控，可能产生误报。' }
 ];
 
 const LIKES = [
-  { name:'恐怖压迫', effect:'叙事权重偏向窒息感、倒计时、无处可逃的压迫。副本更倾向高风险恐怖类型。' },
-  { name:'逻辑解谜', effect:'叙事权重偏向规则解读、线索拼接、因果反转。副本更倾向规则怪谈和机关类。' },
-  { name:'人性博弈', effect:'叙事权重偏向队友私心、NPC 算计、信任与背叛。副本更倾向多玩家对抗和道德困境。' },
-  { name:'孤狼生存', effect:'叙事权重偏向独自破局、低社交依赖。副本更倾向单人模式和资源匮乏场景。' },
-  { name:'团队协作', effect:'叙事权重偏向分工、配合、牺牲与救援。副本更倾向需要多人协作才能通关的设计。' },
-  { name:'规则怪谈', effect:'叙事权重偏向门、规则文本、即死判定、禁忌触发。副本更倾向死亡万花筒式结构。' },
-  { name:'战斗爽感', effect:'叙事权重偏向正面冲突、力量成长、极限反杀。副本更倾向战斗密集和高强度对抗。' },
-  { name:'探索收集', effect:'叙事权重偏向隐藏区域、世界之源、物品发现。副本更倾向开放探索和收集驱动。' },
-  { name:'情感羁绊', effect:'叙事权重偏向队友关系推进、NPC 深度互动、情感记忆。副本更倾向关系驱动的剧情。' },
-  { name:'反转惊悚', effect:'叙事权重偏向身份反转、认知颠覆、不可靠叙述。副本更倾向多层真相结构。' },
-  { name:'生存极限', effect:'叙事权重偏向资源匮乏、身体极限、饥渴疲惫。副本更倾向生存压力和损耗管理。' },
-  { name:'装备养成', effect:'叙事权重偏向武装获取、道具强化、装备搭配。副本更倾向产出可成长装备。' },
-  { name:'轮回循环', effect:'叙事权重偏向重复时间、记忆残留、预判破局。副本更倾向十日终焉式循环结构。' },
-  { name:'神话妖怪', effect:'叙事权重偏向非人存在、古老传说、妖怪交涉。副本更倾向从姑获鸟开始式的神话恐怖。' },
-  { name:'末日求生', effect:'叙事权重偏向灾难背景、群体生存、资源争夺。副本更倾向末日崩溃类场景。' },
-  { name:'观众互动', effect:'叙事权重偏向被观看、被投票、被操纵。副本更倾向我在惊悚游戏里封神式的观众机制。' }
+  { name:'恐怖压迫', effect:'叙事权重偏向窒息感、倒计时、无处可逃的压迫。' },
+  { name:'逻辑解谜', effect:'叙事权重偏向规则解读、线索拼接、因果反转。' },
+  { name:'人性博弈', effect:'叙事权重偏向队友私心、NPC 算计、信任与背叛。' },
+  { name:'孤狼生存', effect:'叙事权重偏向独自破局、低社交依赖。' },
+  { name:'团队协作', effect:'叙事权重偏向分工、配合、牺牲与救援。' },
+  { name:'规则怪谈', effect:'叙事权重偏向门、规则文本、即死判定、禁忌触发。' },
+  { name:'战斗爽感', effect:'叙事权重偏向正面冲突、力量成长、极限反杀。' },
+  { name:'探索收集', effect:'叙事权重偏向隐藏区域、世界之源、物品发现。' },
+  { name:'情感羁绊', effect:'叙事权重偏向队友关系推进、NPC 深度互动。' },
+  { name:'反转惊悚', effect:'叙事权重偏向身份反转、认知颠覆、不可靠叙述。' },
+  { name:'生存极限', effect:'叙事权重偏向资源匮乏、身体极限、饥渴疲惫。' },
+  { name:'装备养成', effect:'叙事权重偏向武装获取、道具强化、装备搭配。' },
+  { name:'轮回循环', effect:'叙事权重偏向重复时间、记忆残留、预判破局。' },
+  { name:'神话妖怪', effect:'叙事权重偏向非人存在、古老传说、妖怪交涉。' },
+  { name:'末日求生', effect:'叙事权重偏向灾难背景、群体生存、资源争夺。' },
+  { name:'观众互动', effect:'叙事权重偏向被观看、被投票、被操纵。' }
 ];
 
-/* ============================================================
-   2. 状态
-   ============================================================ */
+/* 游戏状态 */
 const S = {
-  player: null, team: [], items: [],
-  memories: { recent: [], long: [], core: [] },
-  world: { name:'轮回乐园 · 未签约', type:'未知', source:0, level:0, coins:0 },
-  endpoint:'https://open.bigmodel.cn/api/paas/v4/chat/completions',
-  modelId:'glm-4.7-flash', apiKey:'',
-  generating:false, history:[], snapshots:[], dead:false
+  player: null, team: [], items: [],
+  memories: { recent: [], long: [], core: [] },
+  world: { name:'轮回乐园 · 未签约', type:'未知', source:0, level:0, coins:0 },
+  endpoint:'https://open.bigmodel.cn/api/paas/v4/chat/completions',
+  modelId:'glm-4.7-flash', apiKey:'',
+  generating:false, history:[], snapshots:[], dead:false
 };
 const multi = { talent:new Set(), origin:new Set(), like:new Set() };
 
-/* ============================================================
-   3. 创建界面
-   ============================================================ */
+/* 创建界面 */
 function renderOptionGroup(containerId, data, group){
-  const el = $(containerId);
-  el.innerHTML = data.map((d,i) => `
-    <div class="opt-card" data-group="${group}" data-idx="${i}">
-      <button type="button" class="opt-head">
-        <b>${esc(d.name)}</b>
-        <span class="src">${esc(d.source || '')}</span>
-        <span class="chk">✓</span>
-      </button>
-      <div class="opt-detail">
-        <div class="row"><b>效果</b>${esc(d.effect || '')}</div>
-        ${d.trigger ? `<div class="row"><b>触发</b>${esc(d.trigger)}</div>` : ''}
-        ${d.cost ? `<div class="row cost"><b>代价</b>${esc(d.cost)}</div>` : ''}
-      </div>
-      <button type="button" class="opt-toggle">详情 ▾</button>
-    </div>`).join('');
+  const el = $(containerId);
+  el.innerHTML = data.map((d,i) => `
+    <div class="opt-card" data-group="${group}" data-idx="${i}">
+      <button type="button" class="opt-head">
+        <b>${esc(d.name)}</b><span class="src">${esc(d.source || '')}</span><span class="chk">✓</span>
+      </button>
+      <div class="opt-detail">
+        <div class="row"><b>效果</b>${esc(d.effect || '')}</div>
+        ${d.trigger ? `<div class="row"><b>触发</b>${esc(d.trigger)}</div>` : ''}
+        ${d.cost ? `<div class="row cost"><b>代价</b>${esc(d.cost)}</div>` : ''}
+      </div>
+      <button type="button" class="opt-toggle">详情 ▾</button>
+    </div>`).join('');
 
-  el.querySelectorAll('.opt-head').forEach(head => {
-    head.onclick = () => {
-      const card = head.closest('.opt-card');
-      const g = card.dataset.group, idx = +card.dataset.idx;
-      const set = multi[g];
-      if(set.has(idx)){ set.delete(idx); card.classList.remove('sel'); }
-      else { set.add(idx); card.classList.add('sel'); }
-      updateCounts();
-    };
-  });
-
-  el.querySelectorAll('.opt-toggle').forEach(tog => {
-    tog.onclick = () => {
-      const card = tog.closest('.opt-card');
-      card.classList.toggle('expanded');
-      tog.textContent = card.classList.contains('expanded') ? '收起 ▴' : '详情 ▾';
-    };
-  });
+  el.querySelectorAll('.opt-head').forEach(head => {
+    head.onclick = () => {
+      const card = head.closest('.opt-card');
+      const g = card.dataset.group, idx = +card.dataset.idx;
+      const set = multi[g];
+      if(set.has(idx)){ set.delete(idx); card.classList.remove('sel'); }
+      else { set.add(idx); card.classList.add('sel'); }
+      updateCounts();
+    };
+  });
+  el.querySelectorAll('.opt-toggle').forEach(tog => {
+    tog.onclick = () => {
+      const card = tog.closest('.opt-card');
+      card.classList.toggle('expanded');
+      tog.textContent = card.classList.contains('expanded') ? '收起 ▴' : '详情 ▾';
+    };
+  });
 }
-
 function updateCounts(){
-  $('cntTalent').textContent = `已选 ${multi.talent.size}`;
-  $('cntOrigin').textContent = `已选 ${multi.origin.size}`;
-  $('cntLike').textContent = `已选 ${multi.like.size}`;
+  $('cntTalent').textContent = `已选 ${multi.talent.size}`;
+  $('cntOrigin').textContent = `已选 ${multi.origin.size}`;
+  $('cntLike').textContent = `已选 ${multi.like.size}`;
 }
+renderOptionGroup('talentGrid', TALENTS, 'talent');
+renderOptionGroup('originGrid', ORIGINS, 'origin');
+renderOptionGroup('likeGrid', LIKES, 'like');
+updateCounts();
 
-function renderCreation(){
-  renderOptionGroup('talentGrid', TALENTS, 'talent');
-  renderOptionGroup('originGrid', ORIGINS, 'origin');
-  renderOptionGroup('likeGrid', LIKES, 'like');
-  updateCounts();
-}
-renderCreation();
-
-/* 恢复 API 配置到创建界面 */
 (function restoreCfg(){
-  try{
-    const c = JSON.parse(localStorage.getItem('rp_api_cfg') || '{}');
-    if(c.endpoint){ $('apiEndpoint').value = c.endpoint; S.endpoint = c.endpoint; }
-    if(c.modelId){ $('apiModel').value = c.modelId; S.modelId = c.modelId; }
-    if(c.apiKey){ $('apiKeyInput').value = c.apiKey; S.apiKey = c.apiKey; }
-  }catch(e){}
+  try{
+    const c = JSON.parse(localStorage.getItem('rp_api_cfg') || '{}');
+    if(c.endpoint){ $('apiEndpoint').value = c.endpoint; S.endpoint = c.endpoint; }
+    if(c.modelId){ $('apiModel').value = c.modelId; S.modelId = c.modelId; }
+    if(c.apiKey){ $('apiKeyInput').value = c.apiKey; S.apiKey = c.apiKey; }
+  }catch(e){}
 })();
 
-/* ============================================================
-   4. 开始游戏
-   ============================================================ */
+/* 开始游戏 */
 $('startBtn').onclick = () => {
-  const name = $('cName').value.trim();
-  if(!name) return alert('请填写契约者代号。');
-  if(!multi.talent.size) return alert('天赋至少选择一项。');
-  if(!multi.origin.size) return alert('出生至少选择一项。');
-  if(!multi.like.size) return alert('喜好至少选择一项。');
+  const name = $('cName').value.trim();
+  if(!name) return alert('请填写契约者代号。');
+  if(!multi.talent.size) return alert('天赋至少选择一项。');
+  if(!multi.origin.size) return alert('出生至少选择一项。');
+  if(!multi.like.size) return alert('喜好至少选择一项。');
 
-  S.endpoint = $('apiEndpoint').value.trim() || 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
-  S.modelId = $('apiModel').value.trim() || 'glm-4.7-flash';
-  S.apiKey = $('apiKeyInput').value.trim();
-  localStorage.setItem('rp_api_cfg', JSON.stringify({ endpoint:S.endpoint, modelId:S.modelId, apiKey:S.apiKey }));
+  S.endpoint = $('apiEndpoint').value.trim() || 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
+  S.modelId = $('apiModel').value.trim() || 'glm-4.7-flash';
+  S.apiKey = $('apiKeyInput').value.trim();
+  localStorage.setItem('rp_api_cfg', JSON.stringify({ endpoint:S.endpoint, modelId:S.modelId, apiKey:S.apiKey }));
 
-  const talents = [...multi.talent].map(i => TALENTS[i]);
-  const origins = [...multi.origin].map(i => ORIGINS[i]);
-  const likes   = [...multi.like].map(i => LIKES[i]);
+  const talents = [...multi.talent].map(i => TALENTS[i]);
+  const origins = [...multi.origin].map(i => ORIGINS[i]);
+  const likes = [...multi.like].map(i => LIKES[i]);
+  const has = n => talents.some(t => t.name === n) || origins.some(o => o.name === n);
+  const attrs = { 力量:5, 敏捷:5, 体质:5, 智力:5, 感知:5 };
+  if(has('子夜感知') || has('妖怪亲和')) attrs.感知 += 3;
+  if(has('楚轩式逻辑') || has('解构恐惧')) attrs.智力 += 3;
+  if(has('进化因子')) attrs.力量 += 2;
+  if(has('武装直觉') || has('玩家本能')) attrs.敏捷 += 2;
+  if(has('薄雾之躯') || has('进化因子')) attrs.体质 += 2;
+  let charm = 5;
+  if(has('共情共鸣')) charm += 3;
+  if(has('观众凝视')) charm += 1;
+  if(likes.some(l => l.name === '情感羁绊')) charm += 1;
 
-  const has = n => talents.some(t => t.name === n) || origins.some(o => o.name === n);
-  const attrs = { 力量:5, 敏捷:5, 体质:5, 智力:5, 感知:5 };
-  if(has('子夜感知') || has('妖怪亲和')) attrs.感知 += 3;
-  if(has('楚轩式逻辑') || has('解构恐惧')) attrs.智力 += 3;
-  if(has('进化因子')) attrs.力量 += 2;
-  if(has('武装直觉') || has('玩家本能')) attrs.敏捷 += 2;
-  if(has('薄雾之躯') || has('进化因子')) attrs.体质 += 2;
-  let charm = 5;
-  if(has('共情共鸣')) charm += 3;
-  if(has('观众凝视')) charm += 1;
-  if(likes.some(l => l.name === '情感羁绊')) charm += 1;
+  S.player = { name, talents, origins, likes, level:1, hp:100, hpMax:100, spirit:60, spiritMax:60, charm, geneLock:0, attrs };
+  S.world = { name:'轮回乐园 · 初入', type:'未知', source:0, level:1, coins:0 };
+  S.team = []; S.items = []; S.history = []; S.snapshots = []; S.dead = false;
+  S.memories = { recent: [], long: [], core: [] };
 
-  S.player = { name, talents, origins, likes, level:1, hp:100, hpMax:100, spirit:60, spiritMax:60, charm, geneLock:0, attrs };
-  S.world = { name:'轮回乐园 · 初入', type:'未知', source:0, level:1, coins:0 };
-  S.team = []; S.items = []; S.history = []; S.snapshots = []; S.dead = false;
-  S.memories = { recent: [], long: [], core: [] };
-
-  $('creation').classList.remove('show');
-  $('worldTitle').textContent = '轮回乐园 · 初入';
-  updateTop();
-
-  addNarrator(
-    `【${name}】，契约已生效。\n\n` +
-    `天赋：${talents.map(t => t.name).join('、')}\n` +
-    `出生：${origins.map(o => o.name).join('、')}\n` +
-    `喜好：${likes.map(l => l.name).join('、')}\n\n` +
-    `第一扇门正在你面前打开。`
-  );
-  addSystem('完成世界任务可获得<b>世界之源</b>，结算时转化为<b>乐园币</b>与<b>综合评价</b>。每一条天赋都会在叙事中被逐一制造触发机会。');
-  renderChoices([
-    { text:'推开面前的门，进入第一个衍生位面', hint:'开始探索' },
-    { text:'先检查自己的状态与烙印', hint:'查看角色面板' }
-  ]);
-  save();
+  $('creation').classList.remove('show');
+  $('worldTitle').textContent = '轮回乐园 · 初入';
+  updateTop();
+  addNarrator(`【${name}】，契约已生效。\n\n天赋：${talents.map(t => t.name).join('、')}\n出生：${origins.map(o => o.name).join('、')}\n喜好：${likes.map(l => l.name).join('、')}\n\n第一扇门正在你面前打开。`);
+  addSystem('完成世界任务可获得<b>世界之源</b>，结算时转化为<b>乐园币</b>与<b>综合评价</b>。右上角 ⚙ 设置里可以管理音乐。');
+  renderChoices([
+    { text:'推开面前的门，进入第一个衍生位面', hint:'开始探索' },
+    { text:'先检查自己的状态与烙印', hint:'查看角色面板' }
+  ]);
+  save();
 };
 
-/* ============================================================
-   5. 叙事渲染
-   ============================================================ */
+/* 叙事 */
 function addNarrator(text){
-  const div = document.createElement('div');
-  div.className = 'msg narrator';
-  div.innerHTML = text.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
-  $('feed').appendChild(div); scrollBottom();
+  const div = document.createElement('div');
+  div.className = 'msg narrator';
+  div.innerHTML = text.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+  $('feed').appendChild(div); scrollBottom();
 }
 function addPlayer(text){
-  const div = document.createElement('div');
-  div.className = 'msg player';
-  div.innerHTML = `<div class="bubble">${esc(text)}</div>`;
-  $('feed').appendChild(div); scrollBottom();
+  const div = document.createElement('div');
+  div.className = 'msg player';
+  div.innerHTML = `<div class="bubble">${esc(text)}</div>`;
+  $('feed').appendChild(div); scrollBottom();
 }
 function addSystem(text){
-  const div = document.createElement('div');
-  div.className = 'msg system';
-  div.innerHTML = text;
-  $('feed').appendChild(div); scrollBottom();
+  const div = document.createElement('div');
+  div.className = 'msg system';
+  div.innerHTML = text;
+  $('feed').appendChild(div); scrollBottom();
 }
 function scrollBottom(){ $('feed').scrollTop = $('feed').scrollHeight; }
-
 function renderChoices(list){
-  const el = $('choices');
-  el.innerHTML = '';
-  (list || []).forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'choice';
-    b.innerHTML = `${esc(c.text)}${c.hint ? `<span class="hint">${esc(c.hint)}</span>` : ''}`;
-    b.onclick = () => { el.innerHTML = ''; sendUserMessage(c.text); };
-    el.appendChild(b);
-  });
+  const el = $('choices');
+  el.innerHTML = '';
+  (list || []).forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'choice';
+    b.innerHTML = `${esc(c.text)}${c.hint ? `<span class="hint">${esc(c.hint)}</span>` : ''}`;
+    b.onclick = () => { el.innerHTML = ''; sendUserMessage(c.text); };
+    el.appendChild(b);
+  });
 }
 
-/* ============================================================
-   6. 快照与回溯
-   ============================================================ */
+/* 快照回溯 */
 function takeSnapshot(){
-  S.snapshots.push({
-    player: JSON.parse(JSON.stringify(S.player)),
-    team: JSON.parse(JSON.stringify(S.team)),
-    items: JSON.parse(JSON.stringify(S.items)),
-    memories: JSON.parse(JSON.stringify(S.memories)),
-    world: JSON.parse(JSON.stringify(S.world)),
-    history: JSON.parse(JSON.stringify(S.history)),
-    feedHTML: $('feed').innerHTML,
-    choicesHTML: $('choices').innerHTML
-  });
-  if(S.snapshots.length > 12) S.snapshots.shift();
+  S.snapshots.push({
+    player: JSON.parse(JSON.stringify(S.player)),
+    team: JSON.parse(JSON.stringify(S.team)),
+    items: JSON.parse(JSON.stringify(S.items)),
+    memories: JSON.parse(JSON.stringify(S.memories)),
+    world: JSON.parse(JSON.stringify(S.world)),
+    history: JSON.parse(JSON.stringify(S.history)),
+    feedHTML: $('feed').innerHTML,
+    choicesHTML: $('choices').innerHTML
+  });
+  if(S.snapshots.length > 12) S.snapshots.shift();
 }
-
 function rollback(){
-  if(!S.snapshots.length){ addSystem('没有可回溯的快照了。'); hideDeath(); return; }
-  const snap = S.snapshots.pop();
-  S.player = snap.player; S.team = snap.team; S.items = snap.items;
-  S.memories = snap.memories; S.world = snap.world; S.history = snap.history;
-  $('feed').innerHTML = snap.feedHTML;
-  $('choices').innerHTML = snap.choicesHTML;
-  S.dead = false;
-  hideDeath();
-  addSystem('时间回溯。你回到了上一个选择之前。');
-  updateTop(); save(); scrollBottom();
+  if(!S.snapshots.length){ addSystem('没有可回溯的快照了。'); hideDeath(); return; }
+  const snap = S.snapshots.pop();
+  S.player = snap.player; S.team = snap.team; S.items = snap.items;
+  S.memories = snap.memories; S.world = snap.world; S.history = snap.history;
+  $('feed').innerHTML = snap.feedHTML;
+  $('choices').innerHTML = snap.choicesHTML;
+  S.dead = false;
+  hideDeath();
+  addSystem('时间回溯。你回到了上一个选择之前。');
+  updateTop(); save(); scrollBottom();
 }
 
-/* ============================================================
-   7. GLM 调用
-   ============================================================ */
+/* AI 调用 */
+async function simulateStream(text, onDelta){
+  const duration = Math.min(3500, Math.max(900, text.length * 12));
+  const chunkSize = Math.max(1, Math.ceil(text.length / (duration / 30)));
+  for(let i = 0; i < text.length; i += chunkSize){
+    onDelta(text.slice(i, i + chunkSize));
+    await new Promise(r => setTimeout(r, 30));
+  }
+}
 async function callGLM(systemPrompt, userPrompt, onDelta){
-  if(!S.apiKey) return null;
-  const res = await fetch(S.endpoint, {
-    method:'POST',
-    headers:{ 'Content-Type':'application/json', 'Authorization':`Bearer ${S.apiKey}` },
-    body: JSON.stringify({
-      model: S.modelId, stream: true, temperature: 1.0, max_tokens: 2048,
-      messages:[
-        { role:'system', content: systemPrompt },
-        ...S.history.slice(-10),
-        { role:'user', content: userPrompt }
-      ]
-    })
-  });
-  if(!res.ok){
-    const err = await res.text().catch(() => '');
-    throw new Error(`API ${res.status}: ${err.slice(0,200)}`);
-  }
-  const reader = res.body.getReader();
-  const decoder = new TextDecoder();
-  let full = '';
-  while(true){
-    const {done, value} = await reader.read();
-    if(done) break;
-    const chunk = decoder.decode(value, {stream:true});
-    for(const line of chunk.split('\n')){
-      if(!line.startsWith('data:')) continue;
-      const data = line.slice(5).trim();
-      if(data === '[DONE]') continue;
-      try{
-        const j = JSON.parse(data);
-        const d = j.choices?.[0]?.delta?.content;
-        if(d){ full += d; onDelta(d); }
-      }catch(e){}
-    }
-  }
-  return full;
+  if(!S.apiKey) return null;
+  const baseBody = {
+    model: S.modelId, temperature: 1.0, max_tokens: 2048,
+    messages: [
+      { role:'system', content: systemPrompt },
+      ...S.history.slice(-10),
+      { role:'user', content: userPrompt }
+    ]
+  };
+  const native = isNativePlatform();
+  const CapHttp = native ? getCapPlugin('CapacitorHttp') : null;
+  if(CapHttp && typeof CapHttp.post === 'function'){
+    const res = await CapHttp.post({
+      url: S.endpoint,
+      headers: { 'Content-Type':'application/json', 'Authorization':`Bearer ${S.apiKey}` },
+      data: Object.assign({}, baseBody, { stream:false }),
+      connectTimeout: 30000, readTimeout: 120000
+    });
+    if(res.status && res.status >= 400){
+      const errText = typeof res.data === 'string' ? res.data : JSON.stringify(res.data || {});
+      throw new Error(`API ${res.status}: ${errText.slice(0,200)}`);
+    }
+    const text = res.data?.choices?.[0]?.message?.content || '';
+    if(text) await simulateStream(text, onDelta);
+    return text;
+  }
+  const res = await fetch(S.endpoint, {
+    method:'POST',
+    headers:{ 'Content-Type':'application/json', 'Authorization':`Bearer ${S.apiKey}` },
+    body: JSON.stringify(Object.assign({}, baseBody, { stream:true }))
+  });
+  if(!res.ok){
+    const err = await res.text().catch(() => '');
+    throw new Error(`API ${res.status}: ${err.slice(0,200)}`);
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let full = '';
+  while(true){
+    const {done, value} = await reader.read();
+    if(done) break;
+    const chunk = decoder.decode(value, {stream:true});
+    for(const line of chunk.split('\n')){
+      if(!line.startsWith('data:')) continue;
+      const data = line.slice(5).trim();
+      if(data === '[DONE]') continue;
+      try{
+        const j = JSON.parse(data);
+        const d = j.choices?.[0]?.delta?.content;
+        if(d){ full += d; onDelta(d); }
+      }catch(e){}
+    }
+  }
+  return full;
 }
 
-/* ============================================================
-   8. System Prompt
-   ============================================================ */
 function buildSystemPrompt(){
-  const p = S.player;
-  const teamText = S.team.length
-    ? S.team.map(t => `${t.name}（${t.role}｜资质${t.grade}｜魅力${t.charm}｜天赋：${t.talent}）`).join('；')
-    : '暂无队友';
-  const memText = [
-    ...S.memories.core.map(m => `[核心] ${m}`),
-    ...S.memories.long.slice(-6).map(m => `[长期] ${m}`),
-    ...S.memories.recent.slice(-10).map(m => `[近期] ${m}`)
-  ].join('\n') || '（尚无记忆）';
-  const talentsText = p.talents.map(t => `${t.name}（效果：${t.effect}｜触发：${t.trigger}｜代价：${t.cost}）`).join('；');
-  const originsText = p.origins.map(o => `${o.name}（效果：${o.effect}｜触发：${o.trigger}｜代价：${o.cost}）`).join('；');
-  const likesText = p.likes.map(l => `${l.name}（${l.effect}）`).join('；');
-
-  return `你是「轮回乐园」的叙事引擎，以第二人称推进无限流文字游戏。不要使用 markdown 格式，纯文本叙述。
+  const p = S.player;
+  const teamText = S.team.length ? S.team.map(t => `${t.name}（${t.role}｜资质${t.grade}｜魅力${t.charm}｜天赋：${t.talent}）`).join('；') : '暂无队友';
+  const memText = [
+    ...S.memories.core.map(m => `[核心] ${m}`),
+    ...S.memories.long.slice(-6).map(m => `[长期] ${m}`),
+    ...S.memories.recent.slice(-10).map(m => `[近期] ${m}`)
+  ].join('\n') || '（尚无记忆）';
+  const talentsText = p.talents.map(t => `${t.name}（效果：${t.effect}｜触发：${t.trigger}｜代价：${t.cost}）`).join('；');
+  const originsText = p.origins.map(o => `${o.name}（效果：${o.effect}｜触发：${o.trigger}｜代价：${o.cost}）`).join('；');
+  const likesText = p.likes.map(l => `${l.name}（${l.effect}）`).join('；');
+  return `你是「轮回乐园」的叙事引擎，以第二人称推进无限流文字游戏。纯文本，不使用 markdown。
 
 【玩家】${p.name}
 天赋：${talentsText}
 出生：${originsText}
 喜好：${likesText}
-当前位阶：Lv.${S.world.level}｜世界之源：${S.world.source}%｜乐园币：${S.world.coins}
-基因锁：${p.geneLock}阶（0=未开锁，1-5阶逐步质变）
+位阶：Lv.${S.world.level}｜世界之源：${S.world.source}%｜乐园币：${S.world.coins}
+基因锁：${p.geneLock}阶
 属性：力量${p.attrs.力量} 敏捷${p.attrs.敏捷} 体质${p.attrs.体质} 智力${p.attrs.智力} 感知${p.attrs.感知}｜魅力${p.charm}
 
 【当前世界】${S.world.name}｜类型：${S.world.type}
 【队友】${teamText}
-
 【长期记忆 — 不可遗忘】
 ${memText}
 
 【叙事规则】
-1. 第二人称“你”，写具体感官：气味、声音、光影、身体反应。单次 180–350 字。
-2. 融合：轮回乐园（世界之源/乐园币/综合评价）、无限恐怖（基因锁）、死亡万花筒/全球高考/十日终焉（规则怪谈/限时/轮回）、惊悚乐园/我在惊悚游戏里封神（恐怖解谜/观众）、地球上线/玩家凶猛/无尽武装（游戏化/玩家对抗）、从姑获鸟开始/画怖/子夜鸮（妖怪/图像/夜行）、诸天尽头/薄雾/游戏加载中/惊悚旅游团（跨界/异变/加载/团队）。
-3. 玩家每条天赋都有“效果/触发/代价”——叙事中必须制造至少一次触发场景，并让代价产生实际影响。出生同样处理。喜好决定氛围权重。
-4. 叙事末尾必须用以下格式列出 2–4 个可选行动方向（每个一行，以“- ”开头）：
-- 选项一（简短说明）
-- 选项二（简短说明）
-5. 关键变化用 【状态】 块记录：世界之源 +X%，乐园币 ±X，物品获得：xxx，队友加入：xxx，基因锁：突破。
-6. 死亡判定：当玩家确实死亡（不可逆、非假死、非濒死），在 【状态】 块中写入：死亡：是。玩家被救回或濒死存活，不要写这一行。
-7. 不替玩家做决定，不跳过玩家行动。`;
+1. 第二人称“你”，写具体感官：气味、声音、光影、身体反应。单次180–350字。
+2. 融合轮回乐园、无限恐怖、死亡万花筒、全球高考、十日终焉、惊悚乐园、我在惊悚游戏里封神、地球上线、玩家凶猛、无尽武装、从姑获鸟开始、画怖、子夜鸮、诸天尽头、薄雾、游戏加载中、惊悚旅游团等底层逻辑，但不直接点名小说。
+3. 每条天赋都有“效果/触发/代价”，叙事中必须制造触发场景并让代价产生实际影响。出生同样处理。喜好决定氛围权重。
+4. 叙事末尾用“- 选项”格式列2–4个可选行动。
+5. 关键变化用【状态】块记录：世界之源 +X%，乐园币 ±X，物品获得：xxx，队友加入：xxx，基因锁：突破。
+6. 玩家确实死亡时写：死亡：是。
+7. 不替玩家做决定。`;
+
 }
 
-/* ============================================================
-   9. 发送
-   ============================================================ */
 async function sendUserMessage(text){
-  if(S.generating || S.dead || !text.trim()) return;
-  S.generating = true;
-  $('sendBtn').disabled = true;
-
-  takeSnapshot();
-
-  addPlayer(text);
-  $('userInput').value = '';
-  autoGrow();
-  pushMemory('recent', `玩家行动：${text}`);
-
-  if(!S.apiKey){
-    addNarrator('（离线演示模式：未填写 API Key，无法生成新叙事。你仍可在底部面板查看角色、队友、物品与记忆。）');
-    S.generating = false; $('sendBtn').disabled = false;
-    return;
-  }
-
-  const div = document.createElement('div');
-  div.className = 'msg narrator';
-  const pEl = document.createElement('p');
-  div.appendChild(pEl);
-  $('feed').appendChild(div);
-  scrollBottom();
-
-  let full = '';
-  const cursor = document.createElement('span');
-  cursor.className = 'cursor-blink';
-
-  try{
-    await callGLM(buildSystemPrompt(), text, delta => {
-      full += delta;
-      pEl.innerHTML = esc(full).replace(/\n+/g, '<br>');
-      pEl.appendChild(cursor);
-      scrollBottom();
-    });
-    cursor.remove();
-    if(!full){
-      pEl.innerHTML = '<em>乐园没有回应。请检查端点、Model ID、API Key 或网络。</em>';
-    } else {
-      parseStateBlock(full);
-      pushMemory('recent', `叙事摘要：${full.replace(/【状态】[\s\S]*/, '').slice(0,120)}…`);
-      S.history.push({ role:'user', content:text });
-      S.history.push({ role:'assistant', content:full });
-      if(S.history.length > 24) S.history = S.history.slice(-24);
-      if(!S.dead){
-        const opts = extractOptions(full);
-        renderChoices(opts);
-      }
-    }
-  }catch(err){
-    cursor.remove();
-    pEl.innerHTML = `<em>连接失败：${esc(err.message)}</em>`;
-    addSystem('请检查：端点是否为完整 URL、Model ID 是否正确、API Key 是否有效。');
-  }
-
-  S.generating = false; $('sendBtn').disabled = false;
-  save(); updateTop();
+  if(S.generating || S.dead || !text.trim()) return;
+  S.generating = true;
+  $('sendBtn').disabled = true;
+  takeSnapshot();
+  addPlayer(text);
+  $('userInput').value = '';
+  autoGrow();
+  pushMemory('recent', `玩家行动：${text}`);
+  if(!S.apiKey){
+    addNarrator('（离线演示模式：未填写 API Key，无法生成新叙事。可在右上角 ⚙ 设置里填接口和 Key。）');
+    S.generating = false; $('sendBtn').disabled = false;
+    return;
+  }
+  const div = document.createElement('div');
+  div.className = 'msg narrator';
+  const pEl = document.createElement('p');
+  div.appendChild(pEl);
+  $('feed').appendChild(div);
+  scrollBottom();
+  let full = '';
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor-blink';
+  try{
+    await callGLM(buildSystemPrompt(), text, delta => {
+      full += delta;
+      pEl.innerHTML = esc(full).replace(/\n+/g, '<br>');
+      pEl.appendChild(cursor);
+      scrollBottom();
+    });
+    cursor.remove();
+    if(!full){
+      pEl.innerHTML = '<em>乐园没有回应。请检查端点、Model ID、API Key 或网络。</em>';
+    } else {
+      parseStateBlock(full);
+      pushMemory('recent', `叙事摘要：${full.replace(/【状态】[\s\S]*/, '').slice(0,120)}…`);
+      S.history.push({ role:'user', content:text });
+      S.history.push({ role:'assistant', content:full });
+      if(S.history.length > 24) S.history = S.history.slice(-24);
+      if(!S.dead){
+        renderChoices(extractOptions(full));
+      }
+    }
+  }catch(err){
+    cursor.remove();
+    pEl.innerHTML = `<em>连接失败：${esc(err.message)}</em>`;
+    addSystem('请检查：端点是否为 Worker 根地址、Model ID 是否正确、API Key 是否有效。');
+  }
+  S.generating = false; $('sendBtn').disabled = false;
+  save(); updateTop();
 }
-
 function extractOptions(text){
-  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-  const opts = [];
-  for(const l of lines){
-    const m = l.match(/^[-*•]\s*(.+)/) || l.match(/^\d+[.、)]\s*(.+)/);
-    if(m && m[1].length > 4 && m[1].length < 80 && !m[1].includes('世界之源') && !/死亡[：:]/.test(m[1])){
-      opts.push({ text: m[1].replace(/^["“]|["”]$/g,'') });
-    }
-  }
-  return opts.slice(0,4);
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  const opts = [];
+  for(const l of lines){
+    const m = l.match(/^[-*•]\s*(.+)/) || l.match(/^\d+[.、)]\s*(.+)/);
+    if(m && m[1].length > 4 && m[1].length < 80 && !m[1].includes('世界之源') && !/死亡[：:]/.test(m[1])){
+      opts.push({ text: m[1].replace(/^["“]|["”]$/g,'') });
+    }
+  }
+  return opts.slice(0,4);
 }
-
-/* ============================================================
-   10. 状态解析 + 死亡
-   ============================================================ */
 function parseStateBlock(text){
-  const m = text.match(/【状态】([\s\S]*?)(?:\n\n|$)/);
-  if(!m) return;
-  const block = m[1];
-  const sm = block.match(/世界之源[：:]\s*\+?(\d+)%/);
-  if(sm) S.world.source = Math.min(100, S.world.source + parseInt(sm[1]));
-  const cm = block.match(/乐园币[：:]\s*([+-]?\d+)/);
-  if(cm) S.world.coins = Math.max(0, S.world.coins + parseInt(cm[1]));
-  if(/基因锁[：:]\s*(?:开启|突破|提升)/.test(block)){
-    S.player.geneLock = Math.min(5, S.player.geneLock + 1);
-  }
-  [...block.matchAll(/物品获得[：:]\s*(.+)/g)].forEach(im => {
-    const item = im[1].trim();
-    if(item && !S.items.find(x => x.name === item)){
-      S.items.push({ name:item, desc:'来自当前世界的物品', source:S.world.name });
-    }
-  });
-  const tm = block.match(/队友加入[：:]\s*(.+)/);
-  if(tm){
-    const name = tm[1].trim();
-    if(name && !S.team.find(t => t.name === name)){
-      S.team.push({
-        name, role:'契约者',
-        grade: ['C','B','A'][Math.floor(Math.random()*3)],
-        charm: 4 + Math.floor(Math.random()*5),
-        talent: ['追踪','规则解读','近战','精神力感知'][Math.floor(Math.random()*4)]
-      });
-    }
-  }
-  if(/死亡[：:]\s*是/.test(block) || /契约终止[：:]\s*是/.test(block)){
-    triggerDeath();
-  }
+  const m = text.match(/【状态】([\s\S]*?)(?:\n\n|$)/);
+  if(!m) return;
+  const block = m[1];
+  const sm = block.match(/世界之源[：:]\s*\+?(\d+)%/);
+  if(sm) S.world.source = Math.min(100, S.world.source + parseInt(sm[1],10));
+  const cm = block.match(/乐园币[：:]\s*([+-]?\d+)/);
+  if(cm) S.world.coins = Math.max(0, S.world.coins + parseInt(cm[1],10));
+  if(/基因锁[：:]\s*(?:开启|突破|提升)/.test(block)) S.player.geneLock = Math.min(5, S.player.geneLock + 1);
+  [...block.matchAll(/物品获得[：:]\s*(.+)/g)].forEach(im => {
+    const item = im[1].trim();
+    if(item && !S.items.find(x => x.name === item)) S.items.push({ name:item, desc:'来自当前世界的物品', source:S.world.name });
+  });
+  const tm = block.match(/队友加入[：:]\s*(.+)/);
+  if(tm){
+    const name = tm[1].trim();
+    if(name && !S.team.find(t => t.name === name)){
+      S.team.push({ name, role:'契约者', grade:['C','B','A'][Math.floor(Math.random()*3)], charm:4+Math.floor(Math.random()*5), talent:['追踪','规则解读','近战','精神力感知'][Math.floor(Math.random()*4)] });
+    }
+  }
+  if(/死亡[：:]\s*是/.test(block) || /契约终止[：:]\s*是/.test(block)) triggerDeath();
 }
-
 function triggerDeath(){
-  S.dead = true;
-  $('choices').innerHTML = '';
-  $('deathText').textContent = '轮回乐园记录下了你的死亡。但契约者并非没有第二次机会。';
-  $('deathOverlay').classList.add('show');
+  S.dead = true;
+  $('choices').innerHTML = '';
+  $('deathText').textContent = '轮回乐园记录下了你的死亡。但契约者并非没有第二次机会。';
+  $('deathOverlay').classList.add('show');
 }
 function hideDeath(){ $('deathOverlay').classList.remove('show'); }
-
 $('deathRollback').onclick = rollback;
 $('deathRebirth').onclick = () => { hideDeath(); resetToCreation(); };
-
 function pushMemory(type, content){
-  S.memories[type].push(content);
-  if(type === 'recent' && S.memories.recent.length > 14){
-    S.memories.long.push(...S.memories.recent.splice(0, 4));
-  }
-  if(type === 'long' && S.memories.long.length > 30){
-    S.memories.long = S.memories.long.slice(-30);
-  }
+  S.memories[type].push(content);
+  if(type === 'recent' && S.memories.recent.length > 14) S.memories.long.push(...S.memories.recent.splice(0,4));
+  if(type === 'long' && S.memories.long.length > 30) S.memories.long = S.memories.long.slice(-30);
 }
+function updateTop(){ $('topMeta').innerHTML = `Lv.<b>${S.world.level}</b> · 币<b>${S.world.coins}</b> · 源<b>${S.world.source}%</b>`; }
 
-/* ============================================================
-   11. 顶部状态
-   ============================================================ */
-function updateTop(){
-  $('topMeta').innerHTML = `Lv.<b>${S.world.level}</b> · 币<b>${S.world.coins}</b> · 源<b>${S.world.source}%</b>`;
+/* ============ 设置 ============ */
+function switchSettingsTab(tab){
+  document.querySelectorAll('.set-tabs button').forEach(b => b.classList.toggle('sel', b.dataset.tab === tab));
+  $('setTabApi').style.display = tab === 'api' ? 'block' : 'none';
+  $('setTabMusic').style.display = tab === 'music' ? 'block' : 'none';
+  $('setTabSave').style.display = tab === 'save' ? 'block' : 'none';
+  if(tab === 'music') renderMusicUI();
 }
+document.querySelectorAll('.set-tabs button').forEach(b => b.onclick = () => switchSettingsTab(b.dataset.tab));
 
-/* ============================================================
-   12. 设置
-   ============================================================ */
-$('gearBtn').onclick = () => {
-  $('setEndpoint').value = S.endpoint;
-  $('setModel').value = S.modelId;
-  $('setApiKey').value = S.apiKey;
-  $('settingsOverlay').classList.add('show');
-};
-$('closeSettings').onclick = () => $('settingsOverlay').classList.remove('show');
-$('settingsOverlay').addEventListener('click', e => {
-  if(e.target === $('settingsOverlay')) $('settingsOverlay').classList.remove('show');
-});
+function openSettings(tab){
+  tab = tab || 'api';
+  $('setEndpoint').value = S.endpoint;
+  $('setModel').value = S.modelId;
+  $('setApiKey').value = S.apiKey;
+  switchSettingsTab(tab);
+  $('settingsOverlay').classList.add('show');
+}
+function closeSettings(){ $('settingsOverlay').classList.remove('show'); }
+$('gearBtn').onclick = () => openSettings('api');
+$('closeSettings').onclick = closeSettings;
+$('settingsOverlay').addEventListener('click', e => { if(e.target === $('settingsOverlay')) closeSettings(); });
+
 $('saveSettings').onclick = () => {
-  S.endpoint = $('setEndpoint').value.trim() || 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
-  S.modelId = $('setModel').value.trim() || 'glm-4.7-flash';
-  S.apiKey = $('setApiKey').value.trim();
-  localStorage.setItem('rp_api_cfg', JSON.stringify({ endpoint:S.endpoint, modelId:S.modelId, apiKey:S.apiKey }));
-  $('settingsOverlay').classList.remove('show');
-  addSystem('设置已保存。'); save();
+  S.endpoint = $('setEndpoint').value.trim() || 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
+  S.modelId = $('setModel').value.trim() || 'glm-4.7-flash';
+  S.apiKey = $('setApiKey').value.trim();
+  localStorage.setItem('rp_api_cfg', JSON.stringify({ endpoint:S.endpoint, modelId:S.modelId, apiKey:S.apiKey }));
+  addSystem('接口设置已保存。');
+  save();
+  closeSettings();
 };
 $('backToCreation').onclick = () => {
-  if(!confirm('返回角色创建将清空当前角色与进度，确定吗？')) return;
-  $('settingsOverlay').classList.remove('show');
-  resetToCreation();
+  if(!confirm('返回角色创建将清空当前角色与进度，确定吗？')) return;
+  closeSettings();
+  resetToCreation();
 };
 $('rollbackLast').onclick = () => {
-  $('settingsOverlay').classList.remove('show');
-  if(!S.snapshots.length){ addSystem('没有可回溯的快照。'); return; }
-  if(!confirm('回到上一个选择？当前这一步的叙事会被撤销。')) return;
-  rollback();
+  closeSettings();
+  if(!S.snapshots.length){ addSystem('没有可回溯的快照。'); return; }
+  if(!confirm('回到上一个选择？当前这一步的叙事会被撤销。')) return;
+  rollback();
 };
 $('resetAll').onclick = () => {
-  if(!confirm('清空全部存档（角色、记忆、物品、队友、快照），确定吗？')) return;
-  const cfg = { endpoint:S.endpoint, modelId:S.modelId, apiKey:S.apiKey };
-  localStorage.removeItem('rp_state');
-  localStorage.setItem('rp_api_cfg', JSON.stringify(cfg));
-  location.reload();
+  if(!confirm('清空游戏存档（角色、记忆、物品、队友、快照）？音乐库会保留。')) return;
+  const cfg = { endpoint:S.endpoint, modelId:S.modelId, apiKey:S.apiKey };
+  localStorage.removeItem('rp_state');
+  localStorage.setItem('rp_api_cfg', JSON.stringify(cfg));
+  location.reload();
 };
 
 function resetToCreation(){
-  S.player = null; S.team = []; S.items = [];
-  S.memories = { recent: [], long: [], core: [] };
-  S.world = { name:'轮回乐园 · 未签约', type:'未知', source:0, level:0, coins:0 };
-  S.history = []; S.snapshots = []; S.dead = false;
-  multi.talent.clear(); multi.origin.clear(); multi.like.clear();
-  document.querySelectorAll('.opt-card.sel').forEach(c => c.classList.remove('sel'));
-  document.querySelectorAll('.opt-card.expanded').forEach(c => {
-    c.classList.remove('expanded');
-    const t = c.querySelector('.opt-toggle'); if(t) t.textContent = '详情 ▾';
-  });
-  updateCounts();
-  $('cName').value = '';
-  $('feed').innerHTML = ''; $('choices').innerHTML = '';
-  $('worldTitle').textContent = '轮回乐园 · 未签约';
-  updateTop(); hideDeath();
-  $('creation').classList.add('show');
-  save();
+  S.player = null; S.team = []; S.items = [];
+  S.memories = { recent: [], long: [], core: [] };
+  S.world = { name:'轮回乐园 · 未签约', type:'未知', source:0, level:0, coins:0 };
+  S.history = []; S.snapshots = []; S.dead = false;
+  multi.talent.clear(); multi.origin.clear(); multi.like.clear();
+  document.querySelectorAll('.opt-card.sel').forEach(c => c.classList.remove('sel'));
+  document.querySelectorAll('.opt-card.expanded').forEach(c => {
+    c.classList.remove('expanded');
+    const t = c.querySelector('.opt-toggle'); if(t) t.textContent = '详情 ▾';
+  });
+  updateCounts();
+  $('cName').value = '';
+  $('apiEndpoint').value = S.endpoint;
+  $('apiModel').value = S.modelId;
+  $('apiKeyInput').value = S.apiKey;
+  $('feed').innerHTML = ''; $('choices').innerHTML = '';
+  $('worldTitle').textContent = '轮回乐园 · 未签约';
+  updateTop(); hideDeath();
+  $('creation').classList.add('show');
+  save();
 }
 
-/* ============================================================
-   13. 抽屉
-   ============================================================ */
+/* 抽屉 */
 const drawerTitles = { character:'角色档案', team:'队友', items:'物品', memory:'记忆' };
-
 document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => openDrawer(tab.dataset.drawer));
 $('drawerClose').onclick = closeDrawer;
 $('drawerMask').onclick = closeDrawer;
-
 function openDrawer(type){
-  $('drawerTitle').textContent = drawerTitles[type];
-  const body = $('drawerBody');
-  if(type === 'character') body.innerHTML = renderCharacter();
-  else if(type === 'team') body.innerHTML = renderTeam();
-  else if(type === 'items') body.innerHTML = renderItems();
-  else body.innerHTML = renderMemory();
-  $('drawer').classList.add('open');
-  $('drawerMask').classList.add('open');
+  $('drawerTitle').textContent = drawerTitles[type];
+  const body = $('drawerBody');
+  if(type === 'character') body.innerHTML = renderCharacter();
+  else if(type === 'team') body.innerHTML = renderTeam();
+  else if(type === 'items') body.innerHTML = renderItems();
+  else body.innerHTML = renderMemory();
+  $('drawer').classList.add('open');
+  $('drawerMask').classList.add('open');
 }
 function closeDrawer(){
-  $('drawer').classList.remove('open');
-  $('drawerMask').classList.remove('open');
+  $('drawer').classList.remove('open');
+  $('drawerMask').classList.remove('open');
 }
-
 function renderCharacter(){
-  const p = S.player;
-  if(!p) return '<div class="empty">尚未创建角色。</div>';
-  return `
-    <div class="card">
-      <h4>${esc(p.name)}</h4>
-      <div class="kv"><span class="k">位阶</span><span class="v">Lv.${S.world.level}</span></div>
-      <div class="kv"><span class="k">基因锁</span><span class="v">${p.geneLock} 阶 / 5</span></div>
-      <div class="kv"><span class="k">魅力</span><span class="v">${p.charm}</span></div>
-    </div>
-    <div class="card">
-      <h4>天赋（${p.talents.length}）</h4>
-      ${p.talents.map(t => `<div style="margin-bottom:10px"><span class="tag">${esc(t.name)}</span><div class="note"><b>效果</b> ${esc(t.effect)}<br><b>触发</b> ${esc(t.trigger)}<br><b>代价</b> ${esc(t.cost)}</div></div>`).join('')}
-    </div>
-    <div class="card">
-      <h4>出生（${p.origins.length}）</h4>
-      ${p.origins.map(o => `<div style="margin-bottom:10px"><span class="tag">${esc(o.name)}</span><div class="note"><b>效果</b> ${esc(o.effect)}<br><b>触发</b> ${esc(o.trigger)}<br><b>代价</b> ${esc(o.cost)}</div></div>`).join('')}
-    </div>
-    <div class="card">
-      <h4>喜好（${p.likes.length}）</h4>
-      ${p.likes.map(l => `<span class="tag">${esc(l.name)}</span>`).join('')}
-      <div class="note">${p.likes.map(l => `${esc(l.name)}：${esc(l.effect)}`).join('<br>')}</div>
-    </div>
-    <div class="card">
-      <h4>基础属性</h4>
-      ${Object.entries(p.attrs).map(([k,v]) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
-    </div>
-    <div class="card">
-      <h4>生存状态</h4>
-      <div class="kv"><span class="k">生命力</span><span class="v">${p.hp} / ${p.hpMax}</span></div>
-      <div class="bar"><i style="width:${p.hp/p.hpMax*100}%"></i></div>
-      <div class="kv" style="margin-top:8px"><span class="k">精神力</span><span class="v">${p.spirit} / ${p.spiritMax}</span></div>
-      <div class="bar"><i style="width:${p.spirit/p.spiritMax*100}%;background:#6b8fd4"></i></div>
-    </div>
-    <div class="card">
-      <h4>世界进度</h4>
-      <div class="kv"><span class="k">当前世界</span><span class="v">${esc(S.world.name)}</span></div>
-      <div class="kv"><span class="k">世界类型</span><span class="v">${esc(S.world.type)}</span></div>
-      <div class="kv"><span class="k">世界之源</span><span class="v">${S.world.source}%</span></div>
-      <div class="bar"><i style="width:${S.world.source}%"></i></div>
-      <div class="kv" style="margin-top:8px"><span class="k">乐园币</span><span class="v">${S.world.coins}</span></div>
-    </div>
-    <div class="card">
-      <h4>接口配置</h4>
-      <div class="kv"><span class="k">端点</span><span class="v" style="font-size:11px;word-break:break-all">${esc(S.endpoint)}</span></div>
-      <div class="kv"><span class="k">Model</span><span class="v">${esc(S.modelId)}</span></div>
-      <div class="kv"><span class="k">API Key</span><span class="v">${S.apiKey ? '已配置' : '未配置'}</span></div>
-    </div>`;
-}
-
-function renderTeam(){
-  if(!S.team.length) return '<div class="empty">尚无队友。<br>在叙事中通过行动建立信任，队友会在 【状态】 中被记录。</div>';
-  return S.team.map(t => `
-    <div class="card">
-      <h4>${esc(t.name)} <span class="tag">${t.grade} 级资质</span></h4>
-      <div class="kv"><span class="k">定位</span><span class="v">${esc(t.role)}</span></div>
-      <div class="kv"><span class="k">魅力</span><span class="v">${t.charm}</span></div>
-      <div class="kv"><span class="k">天赋</span><span class="v">${esc(t.talent)}</span></div>
-    </div>`).join('') +
-    `<div class="note" style="margin-top:4px">队友会记住你做过的事。魅力高的人在人性博弈副本中更容易获得关键信息；资质影响他们在生死关头的存活率。</div>`;
-}
-
-function renderItems(){
-  if(!S.items.length) return '<div class="empty">物品栏为空。<br>探索、完成任务或与 NPC 交易后，物品会出现在这里。</div>';
-  return S.items.map(it => `
-    <div class="card">
-      <h4>${esc(it.name)}</h4>
-      <div class="kv"><span class="k">来源</span><span class="v">${esc(it.source)}</span></div>
-      <div class="kv"><span class="k">描述</span><span class="v" style="font-weight:400;font-size:12px">${esc(it.desc)}</span></div>
-    </div>`).join('');
-}
-
-function renderMemory(){
-  const m = S.memories;
-  const section = (title, arr) => arr.length
-    ? `<div class="card"><h4>${title}</h4>${arr.map(x => `<div class="memory-item">${esc(x)}</div>`).join('')}</div>`
-    : '';
-  let html = '';
-  html += section('核心记忆', m.core);
-  html += section('长期记忆', m.long.slice(-12).reverse());
-  html += section('近期记忆', m.recent.slice(-12).reverse());
-  if(!html) html = '<div class="empty">尚无记忆。你的每一次行动、每一次选择，都会被乐园记住。</div>';
-  html += `<div class="note" style="margin-top:10px">记忆分层：近期超过 14 条时，较早的 4 条自动归档到长期。核心 + 最近长期 + 最近近期注入 system prompt。</div>`;
-  return html;
-}
-
-/* ============================================================
-   14. 输入框
-   ============================================================ */
-const userInput = $('userInput');
-function autoGrow(){
-  userInput.style.height = 'auto';
-  userInput.style.height = Math.min(userInput.scrollHeight, 100) + 'px';
-}
-userInput.addEventListener('input', autoGrow);
-userInput.addEventListener('keydown', e => {
-  if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){
-    e.preventDefault();
-    sendUserMessage(userInput.value);
-  }
-});
-$('sendBtn').onclick = () => sendUserMessage(userInput.value);
-
-/* ============================================================
-   15. 存档
-   ============================================================ */
-function save(){
-  try{
-    localStorage.setItem('rp_state', JSON.stringify({
-      player:S.player, team:S.team, items:S.items, memories:S.memories,
-      world:S.world, history:S.history,
-      endpoint:S.endpoint, modelId:S.modelId, apiKey:S.apiKey,
-      snapshots:S.snapshots.slice(-3)
-    }));
-  }catch(e){}
-}
-function load(){
-  try{
-    const raw = localStorage.getItem('rp_state');
-    if(!raw) return false;
-    const d = JSON.parse(raw);
-    Object.assign(S, d);
-    if(!Array.isArray(S.snapshots)) S.snapshots = [];
-    if(S.player && (!Array.isArray(S.player.talents) || !Array.isArray(S.player.origins) || !Array.isArray(S.player.likes))){
-      S.player = null;
-    }
-    if(S.player){
-      $('creation').classList.remove('show');
-      $('worldTitle').textContent = S.world.name;
-      updateTop();
-      addSystem('已恢复上一次的契约记录。');
-      addNarrator(`你回到了${S.world.name}。记忆完整保留。`);
-      return true;
-    }
-  }catch(e){}
-  return false;
-}
-
-/* ============================================================
-   16. 初始化
-   ============================================================ */
-if(!load()){
-  $('creation').classList.add('show');
-} else if(S.player){
-  renderChoices([{ text:'继续当前世界', hint:'从上次中断处推进' }]);
-}
-updateTop();
-</script>
-</body>
-</html>
+  const p = S.player;
+  if(!p) return '<div class="empty">尚未创建角色。</div>';
+  return `
+    <div class="card"><h4>${esc(p.name)}</h4>
+      <div class="kv"><span class="k">位阶</span><span class="v">Lv.${S.world.level}</span></div>
+      <div class="kv"><span class="k">基因锁</span><span class="v">${p.geneLock} 阶 / 5</span></div>
+      <div class="kv"><span class="k">魅力</span><span class="v">${p.charm}</span></div>
+    </div>
+    <div class="card"><h4>天赋（${p.talents.length}）</h4>
+      ${p.talents.map(t => `<div style="margin-bottom:10px"><span class="tag">${esc(t.name)}</span><div class="note"><b>效果</b> ${esc(t.effect)}<br><b>触发</b> ${esc(t.trigger)}<br><b>代价</b> ${esc(t.cost)}</div></div>`).join('')}
+    </div>
+    <div class="card"><h4>出生（${p.origins.length}）</h4>
+      ${p.origins.map(o => `<div style="margin-bottom:10px"><span class="tag">${esc(o.name)}</span><div class="note"><b>效果</b> ${esc(o.effect)}<br><b>触发</b> ${esc(o.trigger)}<br><b>代价</b> ${esc(o.cost)}</div></div>`).join('')}
+    </div>
+    <div class="card"><h4>喜好（${p.likes.length}）</h4>
+      ${p.likes.map(l => `<span class="tag">${esc(l.name)}</span>`).join('')}
+      <div class="note">${p.likes.map(l => `${esc(l.name)}：${esc(l.effect)}`).join('<br>')}</div>
+    </div>
+    <div class="card"><h4>基础属性</h4>
+      ${Object.entries(p.attrs).map(([k,v]) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
+    </div>
+    <div class="card"><h4>世界进度</h4>
+      <div class="kv"><span class="k">当前世界</span><span class="v">${esc(S.world.name)}</span></div>
+      <div class="kv"><span class="k">世界之源</span><span class="v">${S.world.source}%</span></div>
+      <div class="bar"><i style="width:${S.world.source}%"></i></div>
+      <div class="kv" style="margin-top:6px"><span class="k">乐园
